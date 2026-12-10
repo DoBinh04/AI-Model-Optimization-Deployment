@@ -1,0 +1,39 @@
+Model Llama-2-7B: 512 KiB KV / token | block_size=16
+
+=== 1. 10 request đồng thời ===
+| rid | prompt | output | total |
+|---|---|---|---|
+| 0 | 621 | 1096 | 1717 |
+| 1 | 294 | 1016 | 1310 |
+| 2 | 167 | 76 | 243 |
+| 3 | 98 | 33 | 131 |
+| 4 | 674 | 383 | 1057 |
+| 5 | 659 | 594 | 1253 |
+| 6 | 803 | 361 | 1164 |
+| 7 | 378 | 1499 | 1877 |
+| 8 | 187 | 662 | 849 |
+| 9 | 1103 | 626 | 1729 |
+
+Budget 10.00 GiB, 1499 decode steps, verified KV của 10 sequence
+| | Naive | Paged |
+|---|---|---|
+| Peak memory cấp phát (GiB) | 10.00 | 3.74 |
+| KV thực cần lúc đỉnh (GiB) | 3.71 | 3.71 |
+| Utilization trung bình | 48.4% | 99.2% |
+
+=== 2. Số request vừa 8.0 GiB (200 lần thử) ===
+Naive: 8 | Paged: 15.1 ± 2.0 (min 10, max 20) | Exact: 15.2 | gain x1.89
+
+=== 3. Serving động: 200 request, 8.0 GiB ===
+| | steps | avg batch | max batch | preemptions | tokens/step |
+|---|---|---|---|---|---|
+| naive | 13560 | 7.9 | 8 | 0 | 7.9 |
+| paged | 6710 | 15.9 | 24 | 127 | 15.9 |
+Paged xong sớm hơn x2.02 (giả định mỗi decode step tốn thời gian như nhau)
+
+=== 4. Chia sẻ block ===
+Parallel sampling (prompt=1000, n=4, output=300): naive 4.00 GiB | paged không share 2.56 GiB | paged fork+CoW 1.11 GiB (3 CoW copies)
+Prefix caching (system prompt=512, 10 users x 100-500 tokens, output=200): không cache 4.98 GiB | có cache 2.73 GiB | tiết kiệm prefill 4608 token
+
+Saved results\summary.json
+Saved plots -> results

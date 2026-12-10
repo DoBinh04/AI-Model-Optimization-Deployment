@@ -1,0 +1,80 @@
+{
+  "name": "vllm_triton",
+  "args": {
+    "name": "vllm_triton",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": "TRITON_ATTN",
+    "prefix_caching": "off",
+    "spec": "none",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "mixed",
+    "num_prompts": 64,
+    "batch_sizes": "1,8,32",
+    "max_tokens": 256,
+    "ignore_eos": false,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false,
+    "attention_backend": "TRITON_ATTN"
+  },
+  "attention_backend": "TRITON_ATTN",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 52.17349113197997,
+  "mean_prompt_tokens": 86.734375,
+  "results": [
+    {
+      "batch_size": 1,
+      "num_prompts": 64,
+      "total_time_s": 70.30457058735192,
+      "output_tokens": 15441,
+      "output_tok_per_s": 219.63010186962012,
+      "mean_batch_latency_s": 1.0985048936636304,
+      "per_request_tok_per_s": 219.63090596287972
+    },
+    {
+      "batch_size": 8,
+      "num_prompts": 64,
+      "total_time_s": 11.241337434854358,
+      "output_tokens": 15453,
+      "output_tok_per_s": 1374.6584950014187,
+      "mean_batch_latency_s": 1.4051607201690786,
+      "per_request_tok_per_s": 171.83310174721274
+    },
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 3.268288054037839,
+      "output_tokens": 15614,
+      "output_tok_per_s": 4777.424676723193,
+      "mean_batch_latency_s": 1.6341344355605543,
+      "per_request_tok_per_s": 149.29539742323087
+    }
+  ],
+  "spec_metrics": null,
+  "sample_outputs": [
+    "A transformer language model, such as those used in the popular model BERT (Bidirectional Encoder Representations from Transformers), generates text through a series of steps that involve attention mechanisms and self-attention. Here's a step-by-step explanation of how a transformer language model generates text:\n\n1. **Input Representation**: The input text is first tokenized into a sequence of tokens, which are then embedded into a fixed-size vector space. This embedding layer converts the raw text into a numerical representation that the model can process.\n\n2. **Positional Encoding**: The model also incorporates positional encoding, which adds information about the position of each token in the sequence. This helps the model understand the context of each word in the sentence.\n\n3. **Self-Attention Mechanism**: The core of the transformer architecture is the self-attention mechanism. For each token in the sequence, the model computes a weighted sum of all previous tokens in the sequence, weighted by attention scores. The attention scores are computed based on the similarity between the current token and the previous tokens. This allows the model to focus on the most relevant parts of the input sequence for generating the next token.\n\n4. **Multi-Head Attention**: To improve the model's ability to capture different aspects of the input, the self-",
+    "Once upon a time, there was a robot named Robo who was programmed to perform repetitive tasks. However, Robo had a passion for art and wanted to learn how to paint. He spent countless hours studying the works of famous artists and experimenting with different techniques.\n\nOne day, Robo decided to take a break from his programming and try his hand at painting. He started by sketching a simple still life of a vase and flowers. He used a variety of colors and brushes to create a vibrant and dynamic painting.\n\nAs Robo continued to paint, he began to experiment with different styles and techniques. He tried painting in a realistic style, capturing the details of the flowers and vase with precision. He also tried painting in a more abstract style, using bold colors and shapes to create a sense of movement and energy.\n\nRobo's paintings were well-received by his human creators, who were impressed by his creativity and skill. They encouraged him to continue to explore new techniques and styles, and Robo was grateful for their support.\n\nOver time, Robo's paintings became more and more impressive. He was able to capture the essence of the world around him and express his emotions through his art. He was proud of his accomplishments and knew that he had found a true passion in",
+    "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two different protocols used for transmitting data over a network. Here are some of the main differences between them:\n\n1. Connection-oriented vs Connectionless: TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver before transmitting data. UDP, on the other hand, is a connectionless protocol, which means that it does not establish a connection before transmitting data.\n\n2. Error detection and correction: TCP includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP, on the other hand, does not include error detection and correction mechanisms, which means that it is less reliable than TCP in terms of data transmission.\n\n3. Transmission speed: TCP is generally slower than UDP because it includes error detection and correction mechanisms, which add overhead to the data transmission process. UDP, on the other hand, is faster because it does not include error detection and correction mechanisms.\n\n4. Use cases: TCP is typically used for applications that require reliable data transmission, such as web browsing, email, and file transfer. UDP is typically used for applications that require low latency and high throughput, such as streaming video and online gaming.\n\nExamples of when to",
+    "The French Revolution was a period of radical social and political upheaval in France that lasted from 1789 to 1799. The causes of the French Revolution were complex and multifaceted, but can be broadly attributed to a combination of economic, social, and political factors.\n\nEconomic factors played a significant role in the French Revolution. The French economy was in a state of crisis, with high levels of inflation, unemployment, and poverty. The French government was heavily in debt, and the people were struggling to make ends meet. The French monarchy was also facing financial difficulties, and the people were demanding more from their government.\n\nSocial factors also contributed to the French Revolution. The French society was divided into a rigid class system, with the monarchy at the top and the peasants at the bottom. The middle class was also struggling, and many people were disillusioned with the monarchy and the existing social order.\n\nPolitical factors were also important in the French Revolution. The French monarchy was facing increasing pressure from the people, who were demanding more from their government. The French government was also facing internal divisions, with different factions vying for power.\n\nThe consequences of the French Revolution were far-reaching and far-reaching. The revolution led to the overthrow of the French monarchy and the"
+  ]
+}

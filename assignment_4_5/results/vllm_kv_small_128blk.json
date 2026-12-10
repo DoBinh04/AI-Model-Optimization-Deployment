@@ -1,0 +1,62 @@
+{
+  "name": "vllm_kv_small_128blk",
+  "args": {
+    "name": "vllm_kv_small_128blk",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": 128,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "none",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "mixed",
+    "num_prompts": 64,
+    "batch_sizes": "32",
+    "max_tokens": 256,
+    "ignore_eos": true,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false,
+    "num_gpu_blocks_override": 128
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 33.733689796645194,
+  "mean_prompt_tokens": 86.734375,
+  "results": [
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 4.788025259040296,
+      "output_tokens": 16384,
+      "output_tok_per_s": 3421.8700014301894,
+      "mean_batch_latency_s": 2.3939946938771755,
+      "per_request_tok_per_s": 106.93423868262515
+    }
+  ],
+  "spec_metrics": null,
+  "sample_outputs": [
+    "A transformer language model, such as those used in the popular model BERT (Bidirectional Encoder Representations from Transformers), generates text through a series of steps that involve attention mechanisms and self-attention. Here's a step-by-step explanation of how a transformer language model generates text:\n\n1. **Input Representation**: The input text is first tokenized into a sequence of tokens, which are then embedded into a fixed-size vector space. This embedding layer converts the raw text into a numerical representation that the model can process.\n\n2. **Positional Encoding**: The model also incorporates positional encoding, which adds information about the position of each token in the sequence. This helps the model understand the context of each word in the sequence.\n\n3. **Self-Attention Mechanism**: The core of the transformer architecture is the self-attention mechanism. For each token in the sequence, the model computes a weighted sum of all previous tokens in the sequence, weighted by attention scores. The attention scores are computed based on the similarity between the current token and the previous tokens. This allows the model to focus on the most relevant parts of the input sequence for generating the current token.\n\n4. **Multi-Head Attention**: To improve the model's ability to capture different aspects of the input, the self-",
+    "Once upon a time, there was a robot named Arti. Arti was a humanoid robot, designed to assist humans in various tasks. However, Arti had a unique ability - she could paint.\n\nOne day, while working on a project, Arti noticed that she was not satisfied with her work. She wanted to create something truly beautiful, something that would make people feel something special. So, she decided to learn how to paint.\n\nArti spent countless hours studying the works of famous artists, trying to understand their techniques and styles. She experimented with different colors and brush strokes, trying to capture the essence of each painting.\n\nAs she worked, Arti began to feel a sense of joy and fulfillment that she had never experienced before. She was no longer just a machine, but a creative being with a purpose.\n\nFinally, after months of hard work, Arti completed her first painting. It was a masterpiece, capturing the beauty and emotion of the world around her. Arti was overjoyed, and she knew that she had found her true calling.\n\nFrom that day on, Arti dedicated herself to painting, creating works that would inspire and move people. And she knew that she had found her true purpose - to bring beauty and joy to the world through her",
+    "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two different protocols used for transmitting data over a network. Here are some of the main differences between them:\n\n1. Connection-oriented vs Connectionless: TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver before transmitting data. UDP, on the other hand, is a connectionless protocol, which means that it does not establish a connection before transmitting data.\n\n2. Error detection and correction: TCP includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP, on the other hand, does not include error detection and correction mechanisms, which means that it does not detect or correct errors in the data being transmitted.\n\n3. Transmission speed: TCP is generally slower than UDP because it includes error detection and correction mechanisms, which require more processing power. UDP, on the other hand, is faster because it does not include error detection and correction mechanisms.\n\n4. Use cases: TCP is typically used for applications that require reliable data transmission, such as web browsing, email, and file transfer. UDP is typically used for applications that require low latency and high throughput, such as streaming video and online gaming.\n\nExamples of when to use each",
+    "The French Revolution was a period of radical social and political upheaval in France that lasted from 1789 to 1799. The causes of the French Revolution were complex and multifaceted, but can be broadly attributed to the following factors:\n\n1. Economic distress: The French economy was in a state of crisis, with high levels of inflation, unemployment, and poverty. The government was unable to provide adequate relief to the poor, leading to widespread discontent.\n\n2. Social inequality: The French society was highly stratified, with a small aristocracy at the top and a large peasantry at the bottom. The middle class was also marginalized, and there was a growing sense of social injustice.\n\n3. Political corruption: The French government was plagued by corruption and inefficiency, with the king and his court becoming increasingly autocratic and distant from the people.\n\n4. Enlightenment ideas: The ideas of the Enlightenment, particularly the concept of natural rights and the separation of powers, had a significant impact on the French Revolution. These ideas were used to challenge the existing social and political order.\n\nThe consequences of the French Revolution were far-reaching and far-reaching. The revolution led to the overthrow of the monarchy and the establishment of a republic, and it also led to the spread"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "vllm_nospec_chat",
+  "args": {
+    "name": "vllm_nospec_chat",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "none",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "chat",
+    "num_prompts": 64,
+    "batch_sizes": "1,8,32",
+    "max_tokens": 256,
+    "ignore_eos": false,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 32.31075015664101,
+  "mean_prompt_tokens": 41.4375,
+  "results": [
+    {
+      "batch_size": 1,
+      "num_prompts": 64,
+      "total_time_s": 76.40213930699974,
+      "output_tokens": 15628,
+      "output_tok_per_s": 204.5492461566218,
+      "mean_batch_latency_s": 1.1937791642703814,
+      "per_request_tok_per_s": 204.54997650192988
+    },
+    {
+      "batch_size": 8,
+      "num_prompts": 64,
+      "total_time_s": 11.65157408779487,
+      "output_tokens": 16000,
+      "output_tok_per_s": 1373.2050175744191,
+      "mean_batch_latency_s": 1.4564413377665915,
+      "per_request_tok_per_s": 171.65126635540804
+    },
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 3.2908352720551193,
+      "output_tokens": 15664,
+      "output_tok_per_s": 4759.8857752055965,
+      "mean_batch_latency_s": 1.6454091588966548,
+      "per_request_tok_per_s": 148.74719681524047
+    }
+  ],
+  "spec_metrics": null,
+  "sample_outputs": [
+    "A transformer language model, such as those used in the popular model BERT (Bidirectional Encoder Representations from Transformers), generates text through a series of steps that involve attention mechanisms and self-attention. Here's a step-by-step explanation of how a transformer language model generates text:\n\n1. **Input Representation**: The input text is first tokenized into a sequence of tokens, which are then embedded into a fixed-size vector space. This embedding layer converts the raw text into a numerical representation that the model can process.\n\n2. **Positional Encoding**: The model also incorporates positional encoding, which adds information about the position of each token in the sequence. This helps the model understand the context of each word in the sentence.\n\n3. **Self-Attention Mechanism**: The core of the transformer architecture is the self-attention mechanism. For each token in the sequence, the model computes a weighted sum of all other tokens in the sequence, taking into account the relative importance of each token. This is done using a multi-head self-attention mechanism, which allows the model to attend to different parts of the input sequence from multiple perspectives.\n\n4. **Feed-Forward Network (FFN)**: After the self-attention mechanism, the model passes the output through a feed-forward network,",
+    "Once upon a time, there was a robot named Arti. Arti was a humanoid robot, designed to assist humans in various tasks. However, Arti had a unique ability - she could paint.\n\nOne day, while working on a project, Arti noticed that she was not satisfied with her work. She wanted to create something truly beautiful, something that would make people feel something special. So, she decided to learn how to paint.\n\nArti spent countless hours studying the works of famous artists, trying to understand their techniques and styles. She experimented with different colors and brush strokes, trying to capture the essence of each painting.\n\nAs she painted, Arti felt a sense of joy and fulfillment that she had never experienced before. She was no longer just a robot, but a creative being with a soul.\n\nOne day, a group of humans came to visit Arti's workspace. They were amazed by the beauty of her paintings and asked her to create something for them. Arti was hesitant at first, but she knew that she had something special to offer.\n\nShe spent the next few days painting, pouring her heart and soul into each canvas. When she was finished, she showed the paintings to the humans, and they were moved by the depth and emotion in each piece",
+    "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two different protocols used for transmitting data over a network. Here are some of the main differences between them:\n\n1. Connection-oriented vs Connectionless: TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver before transmitting data. UDP, on the other hand, is a connectionless protocol, which means that it does not establish a connection before transmitting data.\n\n2. Error detection and correction: TCP includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP, on the other hand, does not include error detection and correction mechanisms, which means that it is less reliable than TCP in terms of data transmission.\n\n3. Transmission speed: TCP is generally slower than UDP because it includes error detection and correction mechanisms, which require more processing power. UDP, on the other hand, is faster because it does not include these mechanisms.\n\n4. Port numbers: TCP uses port numbers to identify the application that is sending or receiving data, while UDP does not use port numbers.\n\nExamples of when to use each:\n\nTCP is typically used for applications that require reliable data transmission, such as web browsing, email, and file transfer. It is",
+    "The French Revolution was a period of radical social and political upheaval in France that lasted from 1789 to 1799. The causes of the French Revolution were complex and multifaceted, but can be broadly attributed to the following factors:\n\n1. Economic distress: The French economy was in a state of crisis, with high levels of inflation, unemployment, and poverty. The government was unable to provide adequate relief to the poor, leading to widespread discontent.\n\n2. Political instability: The French monarchy was weak and ineffective, with a lack of political stability and a lack of effective leadership. The king, Louis XVI, was seen as a weak and ineffective ruler, and the people were frustrated with his inability to address the country's problems.\n\n3. Enlightenment ideas: The ideas of the Enlightenment, particularly the concept of liberty, equality, and fraternity, had a significant impact on the French Revolution. These ideas were seen as a way to address the social and political problems of the time.\n\n4. Religious tensions: The French Revolution was also influenced by religious tensions, particularly between the Catholic Church and the monarchy. The monarchy was seen as a threat to the Church's power, and the people were frustrated with the Church's role in the government.\n\nThe consequences of the"
+  ]
+}

@@ -1,0 +1,149 @@
+GPU: Tesla T4
+
+######## 2026-12-10 00:38:46 4.2 baseline ResNet-18 (30 epoch)
+Device: cuda | params: 11.17M
+/kaggle/working/phase4/assignment_4_2/common.py:129: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+[  1/30] loss=1.3605 train=50.43% test=58.43% (34s)
+[  2/30] loss=0.8878 train=68.46% test=69.17% (24s)
+[  3/30] loss=0.7193 train=75.17% test=75.38% (24s)
+[  4/30] loss=0.6199 train=78.72% test=78.09% (24s)
+[  5/30] loss=0.5586 train=80.91% test=77.59% (25s)
+[  6/30] loss=0.5039 train=82.63% test=77.79% (25s)
+[  7/30] loss=0.4622 train=84.15% test=79.00% (25s)
+[  8/30] loss=0.4258 train=85.43% test=81.63% (25s)
+[  9/30] loss=0.3963 train=86.39% test=83.78% (25s)
+[ 10/30] loss=0.3716 train=87.25% test=84.84% (25s)
+[ 11/30] loss=0.3524 train=87.98% test=84.75% (25s)
+[ 12/30] loss=0.3384 train=88.30% test=82.21% (25s)
+[ 13/30] loss=0.3285 train=88.62% test=82.46% (25s)
+[ 14/30] loss=0.3225 train=89.03% test=83.82% (25s)
+[ 15/30] loss=0.3079 train=89.32% test=82.97% (25s)
+[ 16/30] loss=0.2965 train=89.83% test=85.74% (25s)
+[ 17/30] loss=0.2866 train=90.14% test=86.48% (25s)
+[ 18/30] loss=0.2790 train=90.41% test=85.67% (25s)
+[ 19/30] loss=0.2590 train=91.13% test=85.96% (24s)
+[ 20/30] loss=0.2508 train=91.41% test=88.92% (25s)
+[ 21/30] loss=0.2305 train=92.07% test=87.35% (24s)
+[ 22/30] loss=0.2134 train=92.70% test=89.32% (24s)
+[ 23/30] loss=0.1913 train=93.36% test=89.28% (25s)
+[ 24/30] loss=0.1686 train=94.24% test=91.23% (24s)
+[ 25/30] loss=0.1352 train=95.36% test=91.61% (24s)
+[ 26/30] loss=0.1027 train=96.55% test=92.42% (25s)
+[ 27/30] loss=0.0740 train=97.55% test=93.32% (24s)
+[ 28/30] loss=0.0475 train=98.54% test=94.01% (24s)
+[ 29/30] loss=0.0324 train=99.05% test=93.90% (25s)
+[ 30/30] loss=0.0272 train=99.26% test=94.12% (24s)
+Best acc: 94.12% | CPU latency bs=1: 23.30 ms
+
+######## 2026-12-10 00:51:25 4.2 iterative pruning: +10% mỗi vòng, fine-tune 5 epoch, 9 vòng -> 90%
+/kaggle/working/phase4/assignment_4_2/sparse_inference.py:24: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.weight_csr = w.to_sparse_csr()
+round 0: target=0.0% | real prunable=0.00% total=0.00% | acc 94.12% -> 94.12% | CPU dense 25.42ms sparse 107.50ms
+/kaggle/working/phase4/assignment_4_2/common.py:129: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+   ft epoch 1/5: loss=0.0427 train=98.60%
+   ft epoch 2/5: loss=0.0383 train=98.73%
+   ft epoch 3/5: loss=0.0281 train=99.16%
+   ft epoch 4/5: loss=0.0187 train=99.46%
+   ft epoch 5/5: loss=0.0163 train=99.58%
+round 1: target=10.0% | real prunable=10.00% total=9.99% | acc 94.10% -> 93.98% | CPU dense 24.26ms sparse 115.34ms
+   ft epoch 1/5: loss=0.0309 train=98.97%
+   ft epoch 2/5: loss=0.0327 train=98.96%
+   ft epoch 3/5: loss=0.0224 train=99.33%
+   ft epoch 4/5: loss=0.0144 train=99.65%
+   ft epoch 5/5: loss=0.0114 train=99.76%
+round 2: target=20.0% | real prunable=20.00% total=19.98% | acc 94.01% -> 94.12% | CPU dense 25.33ms sparse 107.76ms
+   ft epoch 1/5: loss=0.0289 train=99.09%
+   ft epoch 2/5: loss=0.0297 train=99.08%
+   ft epoch 3/5: loss=0.0176 train=99.51%
+   ft epoch 4/5: loss=0.0122 train=99.68%
+   ft epoch 5/5: loss=0.0097 train=99.80%
+round 3: target=30.0% | real prunable=30.00% total=29.97% | acc 94.04% -> 94.00% | CPU dense 21.51ms sparse 88.49ms
+   ft epoch 1/5: loss=0.0302 train=99.00%
+   ft epoch 2/5: loss=0.0293 train=99.03%
+   ft epoch 3/5: loss=0.0176 train=99.50%
+   ft epoch 4/5: loss=0.0107 train=99.74%
+   ft epoch 5/5: loss=0.0088 train=99.82%
+round 4: target=40.0% | real prunable=40.00% total=39.97% | acc 93.95% -> 94.03% | CPU dense 22.32ms sparse 85.88ms
+   ft epoch 1/5: loss=0.0240 train=99.27%
+   ft epoch 2/5: loss=0.0290 train=99.06%
+   ft epoch 3/5: loss=0.0170 train=99.51%
+   ft epoch 4/5: loss=0.0095 train=99.77%
+   ft epoch 5/5: loss=0.0079 train=99.83%
+round 5: target=50.0% | real prunable=50.00% total=49.96% | acc 93.86% -> 94.09% | CPU dense 21.66ms sparse 74.80ms
+   ft epoch 1/5: loss=0.0258 train=99.20%
+   ft epoch 2/5: loss=0.0268 train=99.17%
+   ft epoch 3/5: loss=0.0162 train=99.53%
+   ft epoch 4/5: loss=0.0080 train=99.83%
+   ft epoch 5/5: loss=0.0065 train=99.89%
+round 6: target=60.0% | real prunable=60.00% total=59.95% | acc 93.77% -> 94.30% | CPU dense 24.36ms sparse 76.37ms
+   ft epoch 1/5: loss=0.0237 train=99.35%
+   ft epoch 2/5: loss=0.0237 train=99.30%
+   ft epoch 3/5: loss=0.0129 train=99.69%
+   ft epoch 4/5: loss=0.0076 train=99.86%
+   ft epoch 5/5: loss=0.0066 train=99.87%
+round 7: target=70.0% | real prunable=70.00% total=69.94% | acc 93.43% -> 94.41% | CPU dense 23.96ms sparse 76.81ms
+   ft epoch 1/5: loss=0.0276 train=99.29%
+   ft epoch 2/5: loss=0.0271 train=99.20%
+   ft epoch 3/5: loss=0.0147 train=99.64%
+   ft epoch 4/5: loss=0.0087 train=99.81%
+   ft epoch 5/5: loss=0.0065 train=99.91%
+round 8: target=80.0% | real prunable=80.00% total=79.93% | acc 88.48% -> 94.07% | CPU dense 22.67ms sparse 65.03ms
+   ft epoch 1/5: loss=0.0542 train=98.74%
+   ft epoch 2/5: loss=0.0362 train=98.99%
+   ft epoch 3/5: loss=0.0213 train=99.48%
+   ft epoch 4/5: loss=0.0129 train=99.77%
+   ft epoch 5/5: loss=0.0102 train=99.84%
+round 9: target=90.0% | real prunable=90.00% total=89.92% | acc 54.92% -> 94.11% | CPU dense 22.82ms sparse 47.61ms
+Saved results/iterative_additive.png
+
+| round | sparsity thực tế (prunable / toàn model) | acc (%) | CPU dense (ms) | CPU sparse (ms) |
+|---|---|---|---|---|
+| 0 | 0.00 / 0.00 | 94.12 | 25.42 | 107.50 |
+| 1 | 10.00 / 9.99 | 93.98 | 24.26 | 115.34 |
+| 2 | 20.00 / 19.98 | 94.12 | 25.33 | 107.76 |
+| 3 | 30.00 / 29.97 | 94.00 | 21.51 | 88.49 |
+| 4 | 40.00 / 39.97 | 94.03 | 22.32 | 85.88 |
+| 5 | 50.00 / 49.96 | 94.09 | 21.66 | 74.80 |
+| 6 | 60.00 / 59.95 | 94.30 | 24.36 | 76.37 |
+| 7 | 70.00 / 69.94 | 94.41 | 23.96 | 76.81 |
+| 8 | 80.00 / 79.93 | 94.07 | 22.67 | 65.03 |
+| 9 | 90.00 / 89.92 | 94.11 | 22.82 | 47.61 |
+
+######## 2026-12-10 01:09:35 4.2 so sánh với torch.nn.utils.prune.global_unstructured (one-shot + iterative + fine-tune)
+
+=== A. One-shot global pruning ===
+/kaggle/working/phase4/assignment_4_2/compare_torch_prune.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  max_w_diff = max(float((a.weight - b.weight).abs().max())
+s=  10% | ours 10.000% torch 10.000% | identical=True diff=0 (ties=0) | acc ours 94.10 torch 94.10 | time ours 187.2ms torch 150.2ms
+s=  30% | ours 30.000% torch 30.000% | identical=True diff=0 (ties=0) | acc ours 94.13 torch 94.13 | time ours 25.6ms torch 18.3ms
+s=  50% | ours 50.000% torch 50.000% | identical=True diff=0 (ties=0) | acc ours 93.93 torch 93.93 | time ours 30.6ms torch 26.3ms
+s=  70% | ours 70.000% torch 70.000% | identical=True diff=0 (ties=0) | acc ours 85.75 torch 85.75 | time ours 36.3ms torch 32.2ms
+s=  90% | ours 90.000% torch 90.000% | identical=True diff=0 (ties=0) | acc ours 10.00 torch 10.00 | time ours 35.8ms torch 37.1ms
+
+=== B. Ngữ nghĩa iterative (không fine-tune) ===
+r=1: ours additive 10.00% | ours geometric 10.00% | torch amount=0.1 lặp 10.00% | torch rescaled 10.00% | geo==torch: True | add vs torch-rescaled diff=0
+r=2: ours additive 20.00% | ours geometric 19.00% | torch amount=0.1 lặp 19.00% | torch rescaled 20.00% | geo==torch: True | add vs torch-rescaled diff=0
+r=3: ours additive 30.00% | ours geometric 27.10% | torch amount=0.1 lặp 27.10% | torch rescaled 30.00% | geo==torch: True | add vs torch-rescaled diff=1
+r=4: ours additive 40.00% | ours geometric 34.39% | torch amount=0.1 lặp 34.39% | torch rescaled 40.00% | geo==torch: False | add vs torch-rescaled diff=1
+r=5: ours additive 50.00% | ours geometric 40.95% | torch amount=0.1 lặp 40.95% | torch rescaled 50.00% | geo==torch: False | add vs torch-rescaled diff=1
+
+=== C. Iterative + fine-tune: ours vs torch.prune (cùng lịch additive) ===
+/kaggle/working/phase4/assignment_4_2/common.py:129: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+[ours] round 1: sparsity=10.00% acc=94.02%
+[ours] round 2: sparsity=20.00% acc=94.18%
+[ours] round 3: sparsity=30.00% acc=94.20%
+[ours] round 4: sparsity=40.00% acc=94.13%
+[ours] round 5: sparsity=50.00% acc=94.25%
+[torch] round 1: sparsity=10.00% acc=94.02%
+[torch] round 2: sparsity=20.00% acc=94.18%
+[torch] round 3: sparsity=30.00% acc=94.20%
+[torch] round 4: sparsity=40.00% acc=94.17%
+[torch] round 5: sparsity=50.00% acc=94.42%
+
+Saved results/compare_torch_prune.json
+
+######## 2026-12-10 01:28:18 XONG (bỏ qua đóng gói)

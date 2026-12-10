@@ -1,0 +1,9 @@
+# Linux / WSL2 + NVIDIA GPU (vLLM không chạy native trên Windows)
+vllm>=0.10
+transformers
+accelerate
+aiohttp
+numpy
+matplotlib>=3.5
+# bench_hf.py --attn flash_attention_2: transformers 5 tự dùng kernel FA2 dựng sẵn từ HF Hub qua package kernels
+kernels

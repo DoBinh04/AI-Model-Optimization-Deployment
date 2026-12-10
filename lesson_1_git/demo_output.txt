@@ -1,0 +1,200 @@
+
+================ 1. init / config ================
+$ git init -q --bare /tmp/tmp.q53z8UYnZ8/origin.git
+$ git init -q -b main /tmp/tmp.q53z8UYnZ8/work
+$ git config user.name Demo User
+$ git config user.email demo@example.com
+
+================ 2. add / commit / status / log / diff ================
+$ git status --short
+?? README.md
+$ git add README.md
+$ git commit -q -m C1: add README
+$ git add .
+$ git commit -q -m C2: add app.py
+$ git diff
+diff --git a/app.py b/app.py
+index b376c99..75d9766 100644
+--- a/app.py
++++ b/app.py
+@@ -1 +1 @@
+-print('hello')
++print('hello world')
+$ git commit -qam C3: update greeting
+$ git log --oneline --graph --all
+* 4d786ac C3: update greeting
+* 599c614 C2: add app.py
+* c0a5fb1 C1: add README
+
+================ 3. remote / push ================
+$ git remote add origin /tmp/tmp.q53z8UYnZ8/origin.git
+$ git remote -v
+origin	C:/Users/ASUS/AppData/Local/Temp/tmp.q53z8UYnZ8/origin.git (fetch)
+origin	C:/Users/ASUS/AppData/Local/Temp/tmp.q53z8UYnZ8/origin.git (push)
+$ git push -q -u origin main
+
+================ 4. branch / switch (checkout) / merge fast-forward ================
+$ git branch feature
+$ git switch -q feature
+$ git add math_utils.py
+$ git commit -q -m C4: add math_utils (feature)
+$ git switch -q main
+$ git merge feature
+Updating 4d786ac..cf59feb
+Fast-forward
+ math_utils.py | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 math_utils.py
+$ git log --oneline --graph --all
+* cf59feb C4: add math_utils (feature)
+* 4d786ac C3: update greeting
+* 599c614 C2: add app.py
+* c0a5fb1 C1: add README
+
+================ 5. merge 3-way (tạo merge commit) ================
+$ git switch -q -c bugfix
+$ git commit -qam C5: fix README (bugfix)
+$ git switch -q main
+$ git add version.py
+$ git commit -q -m C6: add version (main)
+$ git merge -q --no-edit bugfix
+$ git log --oneline --graph --all
+*   5de8d1c Merge branch 'bugfix'
+|\  
+| * 14734be C5: fix README (bugfix)
+* | fe72309 C6: add version (main)
+|/  
+* cf59feb C4: add math_utils (feature)
+* 4d786ac C3: update greeting
+* 599c614 C2: add app.py
+* c0a5fb1 C1: add README
+
+================ 6. merge conflict & resolve ================
+$ git switch -q -c conflict-a
+$ git commit -q -m C7: color red
+$ git switch -q main
+$ git commit -q -m C8: color blue
+$ git merge conflict-a
+Auto-merging config.py
+CONFLICT (add/add): Merge conflict in config.py
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+AA config.py
+$ git add config.py
+$ git commit -q --no-edit
+$ git log --oneline -3
+112802e Merge branch 'conflict-a'
+2e8460f C8: color blue
+f09d267 C7: color red
+
+================ 7. rebase ================
+$ git switch -q -c feature-rebase HEAD~1
+$ git commit -qam C9: add sub()
+$ git rebase -q main
+$ git log --oneline --graph -4
+* 31d5053 C9: add sub()
+*   112802e Merge branch 'conflict-a'
+|\  
+| * f09d267 C7: color red
+* | 2e8460f C8: color blue
+|/  
+$ git switch -q main
+$ git merge -q feature-rebase
+
+================ 8. cherry-pick ================
+$ git switch -q -c hotfix
+$ git commit -qam C10: add mul()
+$ git commit -q -m C11: temp file (không muốn lấy)
+$ git switch -q main
+$ git cherry-pick hotfix~1
+[main 85f3953] C10: add mul()
+ Date: Wed Dec 9 23:27:14 2026 +0700
+ 1 file changed, 1 insertion(+)
+$ git log --oneline -2
+85f3953 C10: add mul()
+31d5053 C9: add sub()
+
+================ 9. reset (soft / mixed / hard) & revert ================
+$ git commit -q -m C12: scratch
+$ git reset --soft HEAD~1
+$ git status --short
+A  scratch.py
+$ git reset HEAD scratch.py
+$ git status --short
+?? scratch.py
+$ git revert --no-edit HEAD
+[main feaf972] Revert "C10: add mul()"
+ Date: Wed Dec 9 23:27:15 2026 +0700
+ 1 file changed, 1 deletion(-)
+$ git log --oneline -2
+feaf972 Revert "C10: add mul()"
+85f3953 C10: add mul()
+$ git reset -q --hard HEAD~1
+
+================ 10. stash ================
+$ git stash push -m wip on app.py
+Saved working directory and index state On main: wip on app.py
+$ git stash list
+stash@{0}: On main: wip on app.py
+$ git status --short
+$ git stash pop
+On branch main
+Your branch is ahead of 'origin/main' by 9 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   app.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (54ecd3ce59358646926bac1c2012d1e1fb0b0f6a)
+$ git checkout -- app.py
+
+================ 11. tag ================
+$ git tag -a v1.0 -m release 1.0
+$ git tag
+v1.0
+$ git push -q origin main --tags
+
+================ 12. clone / fetch / pull (giả lập đồng đội) ================
+$ git clone -q /tmp/tmp.q53z8UYnZ8/origin.git /tmp/tmp.q53z8UYnZ8/teammate
+$ git commit -q -m C13: teammate adds CONTRIBUTORS
+$ git push -q origin main
+$ git fetch -q origin
+$ git log --oneline main..origin/main
+1212a64 C13: teammate adds CONTRIBUTORS
+$ git pull -q --ff-only origin main
+$ git log --oneline --graph --all -12
+* 1212a64 C13: teammate adds CONTRIBUTORS
+* 85f3953 C10: add mul()
+| * f02bec1 C11: temp file (không muốn lấy)
+| * fbc0a13 C10: add mul()
+|/  
+* 31d5053 C9: add sub()
+*   112802e Merge branch 'conflict-a'
+|\  
+| * f09d267 C7: color red
+* | 2e8460f C8: color blue
+|/  
+*   5de8d1c Merge branch 'bugfix'
+|\  
+| * 14734be C5: fix README (bugfix)
+* | fe72309 C6: add version (main)
+|/  
+* cf59feb C4: add math_utils (feature)
+
+================ 13. branch -d / log tổng kết ================
+$ git branch -d feature bugfix conflict-a feature-rebase
+Deleted branch feature (was cf59feb).
+Deleted branch bugfix (was 14734be).
+Deleted branch conflict-a (was f09d267).
+Deleted branch feature-rebase (was 31d5053).
+$ git branch -D hotfix
+Deleted branch hotfix (was f02bec1).
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+Xong. Sandbox /tmp/tmp.q53z8UYnZ8 sẽ được xoá tự động.

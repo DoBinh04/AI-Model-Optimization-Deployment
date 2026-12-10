@@ -1,0 +1,1411 @@
+{
+  "args": {
+    "baseline": "checkpoints/baseline.pt",
+    "data_dir": "/kaggle/working/phase4/assignment_4_2/data",
+    "step": 0.1,
+    "rounds": 9,
+    "mode": "additive",
+    "epochs_per_round": 5,
+    "lr": 0.01,
+    "wd": 0.0005,
+    "batch_size": 128,
+    "num_workers": 2,
+    "subset": null,
+    "latency_bs": 1,
+    "no_sparse_latency": false,
+    "sparse_min_layer_sparsity": 0.0,
+    "seed": 0
+  },
+  "history": [
+    {
+      "round": 0,
+      "target_sparsity": 0.0,
+      "acc_before_ft": 94.12,
+      "acc_after_ft": 94.12,
+      "finetune_time_s": 0.0,
+      "stats": {
+        "target_sparsity": 0.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 0.0,
+        "mask_sparsity": 0.0,
+        "total_params": 11173962,
+        "total_sparsity": 0.0,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 0,
+            "sparsity": 0.0
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 0,
+            "sparsity": 0.0
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 25.418551040002058,
+        "std_ms": 4.413739074501007,
+        "p50_ms": 25.492546999998922,
+        "p90_ms": 30.593950200136533
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 107.49535605998972,
+        "std_ms": 17.061587182039176,
+        "p50_ms": 104.45190650000313,
+        "p90_ms": 137.96555099986563,
+        "max_abs_err_vs_dense": 2.86102294921875e-06
+      }
+    },
+    {
+      "round": 1,
+      "target_sparsity": 10.0,
+      "acc_before_ft": 94.1,
+      "acc_after_ft": 93.98,
+      "finetune_time_s": 107.75041484832764,
+      "stats": {
+        "target_sparsity": 10.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 9.999998208583893,
+        "mask_sparsity": 9.999998208583893,
+        "total_params": 11173962,
+        "total_sparsity": 9.991397858700433,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 8,
+            "sparsity": 0.46296296296296297
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 791,
+            "sparsity": 2.145724826388889
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 604,
+            "sparsity": 1.6384548611111112
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 662,
+            "sparsity": 1.7957899305555556
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 638,
+            "sparsity": 1.7306857638888888
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 1377,
+            "sparsity": 1.86767578125
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 3084,
+            "sparsity": 2.0914713541666665
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 84,
+            "sparsity": 1.025390625
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 3304,
+            "sparsity": 2.2406684027777777
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 3693,
+            "sparsity": 2.5044759114583335
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 7441,
+            "sparsity": 2.5231255425347223
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 16908,
+            "sparsity": 2.8666178385416665
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 482,
+            "sparsity": 1.470947265625
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 17783,
+            "sparsity": 3.0149671766493054
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 23457,
+            "sparsity": 3.9769490559895835
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 67421,
+            "sparsity": 5.71534898546007
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 246156,
+            "sparsity": 10.433451334635416
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 4752,
+            "sparsity": 3.62548828125
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 288818,
+            "sparsity": 12.241702609592014
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 428956,
+            "sparsity": 18.18152533637153
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 16,
+            "sparsity": 0.3125
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 24.262658599982387,
+        "std_ms": 4.781149835974694,
+        "p50_ms": 22.139206500014552,
+        "p90_ms": 30.505512600052498
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 115.34010276001482,
+        "std_ms": 9.358433943634774,
+        "p50_ms": 115.72512450004524,
+        "p90_ms": 125.962752800001,
+        "max_abs_err_vs_dense": 4.76837158203125e-06
+      }
+    },
+    {
+      "round": 2,
+      "target_sparsity": 20.0,
+      "acc_before_ft": 94.01,
+      "acc_after_ft": 94.12,
+      "finetune_time_s": 108.02337336540222,
+      "stats": {
+        "target_sparsity": 20.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 19.999996417167786,
+        "mask_sparsity": 19.999996417167786,
+        "total_params": 11173962,
+        "total_sparsity": 19.982795717400865,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 19,
+            "sparsity": 1.099537037037037
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 1837,
+            "sparsity": 4.983181423611111
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 1610,
+            "sparsity": 4.367404513888889
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 1641,
+            "sparsity": 4.451497395833333
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 1659,
+            "sparsity": 4.500325520833333
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 3467,
+            "sparsity": 4.702419704861111
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 7839,
+            "sparsity": 5.316162109375
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 214,
+            "sparsity": 2.6123046875
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 8411,
+            "sparsity": 5.704074435763889
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 9110,
+            "sparsity": 6.178114149305555
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 18715,
+            "sparsity": 6.345960828993055
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 41938,
+            "sparsity": 7.110256618923611
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 1298,
+            "sparsity": 3.961181640625
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 44515,
+            "sparsity": 7.547166612413195
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 54601,
+            "sparsity": 9.25716824001736
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 145241,
+            "sparsity": 12.312232123480904
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 489934,
+            "sparsity": 20.766109890407986
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 10438,
+            "sparsity": 7.96356201171875
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 566560,
+            "sparsity": 24.01394314236111
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 823781,
+            "sparsity": 34.916390313042534
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 42,
+            "sparsity": 0.8203125
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 25.334079040007964,
+        "std_ms": 4.443083178454241,
+        "p50_ms": 25.933364500019707,
+        "p90_ms": 30.05568630005655
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 107.75817697997809,
+        "std_ms": 9.68284632445767,
+        "p50_ms": 107.9507994999176,
+        "p90_ms": 121.27747699998963,
+        "max_abs_err_vs_dense": 1.9073486328125e-06
+      }
+    },
+    {
+      "round": 3,
+      "target_sparsity": 30.0,
+      "acc_before_ft": 94.04,
+      "acc_after_ft": 94.0,
+      "finetune_time_s": 107.41509294509888,
+      "stats": {
+        "target_sparsity": 30.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 30.000003582832214,
+        "mask_sparsity": 30.000003582832214,
+        "total_params": 11173962,
+        "total_sparsity": 29.97420252547843,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 32,
+            "sparsity": 1.8518518518518519
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 2956,
+            "sparsity": 8.018663194444445
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 2624,
+            "sparsity": 7.118055555555555
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 2711,
+            "sparsity": 7.354058159722222
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 2784,
+            "sparsity": 7.552083333333333
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 5803,
+            "sparsity": 7.870822482638889
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 13046,
+            "sparsity": 8.84738498263889
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 373,
+            "sparsity": 4.55322265625
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 13920,
+            "sparsity": 9.440104166666666
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 15029,
+            "sparsity": 10.192192925347221
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 31056,
+            "sparsity": 10.530598958333334
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 69063,
+            "sparsity": 11.709086100260416
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 2215,
+            "sparsity": 6.7596435546875
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 73209,
+            "sparsity": 12.412007649739584
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 86361,
+            "sparsity": 14.641825358072916
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 222894,
+            "sparsity": 18.89495849609375
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 738128,
+            "sparsity": 31.28594292534722
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 15920,
+            "sparsity": 12.14599609375
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 847943,
+            "sparsity": 35.94050937228732
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 1203177,
+            "sparsity": 50.9972890218099
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 62,
+            "sparsity": 1.2109375
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 21.5065018399946,
+        "std_ms": 1.252966255814426,
+        "p50_ms": 21.360760999868944,
+        "p90_ms": 23.0184386000019
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 88.48929354001484,
+        "std_ms": 2.7554821495817707,
+        "p50_ms": 88.35608849994969,
+        "p90_ms": 91.65760699997918,
+        "max_abs_err_vs_dense": 2.384185791015625e-06
+      }
+    },
+    {
+      "round": 4,
+      "target_sparsity": 40.0,
+      "acc_before_ft": 93.95,
+      "acc_after_ft": 94.03,
+      "finetune_time_s": 107.41138100624084,
+      "stats": {
+        "target_sparsity": 40.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 40.00000179141611,
+        "mask_sparsity": 40.00000179141611,
+        "total_params": 11173962,
+        "total_sparsity": 39.96560038417886,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 46,
+            "sparsity": 2.662037037037037
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 4126,
+            "sparsity": 11.192491319444445
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 3719,
+            "sparsity": 10.088433159722221
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 3746,
+            "sparsity": 10.161675347222221
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 3932,
+            "sparsity": 10.66623263888889
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 8234,
+            "sparsity": 11.168077256944445
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 18279,
+            "sparsity": 12.396240234375
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 543,
+            "sparsity": 6.62841796875
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 19553,
+            "sparsity": 13.26022677951389
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 20982,
+            "sparsity": 14.229329427083334
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 43439,
+            "sparsity": 14.729478624131945
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 96980,
+            "sparsity": 16.44219292534722
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 3151,
+            "sparsity": 9.6160888671875
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 102379,
+            "sparsity": 17.35755072699653
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 118886,
+            "sparsity": 20.15618218315972
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 304951,
+            "sparsity": 25.851016574435764
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 1000638,
+            "sparsity": 42.412567138671875
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 21831,
+            "sparsity": 16.655731201171875
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 1136514,
+            "sparsity": 48.17174275716146
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 1553727,
+            "sparsity": 65.85553487141927
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 85,
+            "sparsity": 1.66015625
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 22.317624739976054,
+        "std_ms": 1.8914781349928713,
+        "p50_ms": 22.1348019999823,
+        "p90_ms": 24.715783200099395
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 85.87557223999283,
+        "std_ms": 11.271970480210946,
+        "p50_ms": 82.80142749993047,
+        "p90_ms": 100.30515039993588,
+        "max_abs_err_vs_dense": 2.86102294921875e-06
+      }
+    },
+    {
+      "round": 5,
+      "target_sparsity": 50.0,
+      "acc_before_ft": 93.86,
+      "acc_after_ft": 94.09,
+      "finetune_time_s": 107.79647588729858,
+      "stats": {
+        "target_sparsity": 50.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 50.0,
+        "mask_sparsity": 50.0,
+        "total_params": 11173962,
+        "total_sparsity": 49.956998242879294,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 63,
+            "sparsity": 3.6458333333333335
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 5404,
+            "sparsity": 14.659288194444445
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 4893,
+            "sparsity": 13.273111979166666
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 4869,
+            "sparsity": 13.2080078125
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 5174,
+            "sparsity": 14.03537326388889
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 10838,
+            "sparsity": 14.69997829861111
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 24057,
+            "sparsity": 16.314697265625
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 759,
+            "sparsity": 9.26513671875
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 25525,
+            "sparsity": 17.31024848090278
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 27374,
+            "sparsity": 18.56418185763889
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 56938,
+            "sparsity": 19.306776258680557
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 127065,
+            "sparsity": 21.542867024739582
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 4190,
+            "sparsity": 12.786865234375
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 133952,
+            "sparsity": 22.71050347222222
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 155126,
+            "sparsity": 26.30038791232639
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 397288,
+            "sparsity": 33.67852105034722
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 1279540,
+            "sparsity": 54.233974880642364
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 28627,
+            "sparsity": 21.840667724609375
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 1432444,
+            "sparsity": 60.71489122178819
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 1857944,
+            "sparsity": 78.74993218315973
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 106,
+            "sparsity": 2.0703125
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 21.659709380001004,
+        "std_ms": 1.5702725985360133,
+        "p50_ms": 21.544361499991282,
+        "p90_ms": 23.237201600068147
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 74.80057208001199,
+        "std_ms": 2.759912738381334,
+        "p50_ms": 74.3929110000181,
+        "p90_ms": 78.52254209994953,
+        "max_abs_err_vs_dense": 3.814697265625e-06
+      }
+    },
+    {
+      "round": 6,
+      "target_sparsity": 60.0,
+      "acc_before_ft": 93.77,
+      "acc_after_ft": 94.3,
+      "finetune_time_s": 107.50687837600708,
+      "stats": {
+        "target_sparsity": 60.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 59.99999820858389,
+        "mask_sparsity": 59.99999820858389,
+        "total_params": 11173962,
+        "total_sparsity": 59.948396101579725,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 84,
+            "sparsity": 4.861111111111111
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 7021,
+            "sparsity": 19.04568142361111
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 6192,
+            "sparsity": 16.796875
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 6197,
+            "sparsity": 16.810438368055557
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 6466,
+            "sparsity": 17.540147569444443
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 13641,
+            "sparsity": 18.501790364583332
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 30343,
+            "sparsity": 20.57766384548611
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 987,
+            "sparsity": 12.04833984375
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 32158,
+            "sparsity": 21.80853949652778
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 34521,
+            "sparsity": 23.411051432291668
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 71383,
+            "sparsity": 24.204847547743057
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 159336,
+            "sparsity": 27.01416015625
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 5374,
+            "sparsity": 16.400146484375
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 167226,
+            "sparsity": 28.351847330729168
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 194993,
+            "sparsity": 33.05952284071181
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 505699,
+            "sparsity": 42.86863538953993
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 1583279,
+            "sparsity": 67.10811191134982
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 37254,
+            "sparsity": 28.42254638671875
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 1734664,
+            "sparsity": 73.52464463975694
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 2101652,
+            "sparsity": 89.07962375217014
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 141,
+            "sparsity": 2.75390625
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 24.357588739994753,
+        "std_ms": 4.473552603473927,
+        "p50_ms": 23.17782000011448,
+        "p90_ms": 29.878321800106278
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 76.37436523999895,
+        "std_ms": 12.11420412964959,
+        "p50_ms": 70.3802984999129,
+        "p90_ms": 99.24093480017291,
+        "max_abs_err_vs_dense": 3.814697265625e-06
+      }
+    },
+    {
+      "round": 7,
+      "target_sparsity": 70.0,
+      "acc_before_ft": 93.43,
+      "acc_after_ft": 94.41,
+      "finetune_time_s": 107.17949366569519,
+      "stats": {
+        "target_sparsity": 70.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 69.99999641716778,
+        "mask_sparsity": 69.99999641716778,
+        "total_params": 11173962,
+        "total_sparsity": 69.93979396028016,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 102,
+            "sparsity": 5.902777777777778
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 9066,
+            "sparsity": 24.593098958333332
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 7833,
+            "sparsity": 21.248372395833332
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 7810,
+            "sparsity": 21.18598090277778
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 8139,
+            "sparsity": 22.078450520833332
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 17097,
+            "sparsity": 23.189290364583332
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 38027,
+            "sparsity": 25.788709852430557
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 1220,
+            "sparsity": 14.892578125
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 40274,
+            "sparsity": 27.31255425347222
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 43345,
+            "sparsity": 29.39520941840278
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 89503,
+            "sparsity": 30.34905327690972
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 199147,
+            "sparsity": 33.76380072699653
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 6656,
+            "sparsity": 20.3125
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 208102,
+            "sparsity": 35.28205023871528
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 247045,
+            "sparsity": 41.88452826605903
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 647260,
+            "sparsity": 54.86891004774306
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 1905723,
+            "sparsity": 80.77507019042969
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 49051,
+            "sparsity": 37.422943115234375
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 2027780,
+            "sparsity": 85.94852023654514
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 2261682,
+            "sparsity": 95.86257934570312
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 184,
+            "sparsity": 3.59375
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 23.963825619994168,
+        "std_ms": 4.788622155120256,
+        "p50_ms": 21.233800000118208,
+        "p90_ms": 31.635712500292357
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 76.80925245999788,
+        "std_ms": 12.569126837405499,
+        "p50_ms": 75.74631099987528,
+        "p90_ms": 96.15830829984588,
+        "max_abs_err_vs_dense": 2.86102294921875e-06
+      }
+    },
+    {
+      "round": 8,
+      "target_sparsity": 80.0,
+      "acc_before_ft": 88.48,
+      "acc_after_ft": 94.07,
+      "finetune_time_s": 106.48385977745056,
+      "stats": {
+        "target_sparsity": 80.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 80.00000358283222,
+        "mask_sparsity": 80.00000358283222,
+        "total_params": 11173962,
+        "total_sparsity": 79.93120076835773,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 132,
+            "sparsity": 7.638888888888889
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 12295,
+            "sparsity": 33.352322048611114
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 10472,
+            "sparsity": 28.407118055555557
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 10526,
+            "sparsity": 28.553602430555557
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 10752,
+            "sparsity": 29.166666666666668
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 22606,
+            "sparsity": 30.66134982638889
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 49909,
+            "sparsity": 33.846706814236114
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 1569,
+            "sparsity": 19.15283203125
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 52614,
+            "sparsity": 35.68115234375
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 57196,
+            "sparsity": 38.78851996527778
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 117122,
+            "sparsity": 39.71421983506944
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 260047,
+            "sparsity": 44.08891465928819
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 8538,
+            "sparsity": 26.055908203125
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 268599,
+            "sparsity": 45.538838704427086
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 328368,
+            "sparsity": 55.672200520833336
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 852075,
+            "sparsity": 72.23129272460938
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 2203754,
+            "sparsity": 93.40727064344618
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 69121,
+            "sparsity": 52.735137939453125
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 2261511,
+            "sparsity": 95.85533142089844
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 2334041,
+            "sparsity": 98.92955356174045
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 235,
+            "sparsity": 4.58984375
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 22.669296920003035,
+        "std_ms": 3.3219114607305933,
+        "p50_ms": 21.67730400014989,
+        "p90_ms": 27.81510209988483
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 65.03146463997837,
+        "std_ms": 10.608298097382376,
+        "p50_ms": 59.618985500037525,
+        "p90_ms": 82.6709494996976,
+        "max_abs_err_vs_dense": 2.384185791015625e-06
+      }
+    },
+    {
+      "round": 9,
+      "target_sparsity": 90.0,
+      "acc_before_ft": 54.92,
+      "acc_after_ft": 94.11,
+      "finetune_time_s": 106.4054434299469,
+      "stats": {
+        "target_sparsity": 90.0,
+        "prunable_params": 11164352,
+        "prunable_sparsity": 90.00000179141611,
+        "mask_sparsity": 90.00000179141611,
+        "total_params": 11173962,
+        "total_sparsity": 89.92259862705815,
+        "per_layer": {
+          "conv1": {
+            "numel": 1728,
+            "zeros": 206,
+            "sparsity": 11.921296296296296
+          },
+          "layer1.0.conv1": {
+            "numel": 36864,
+            "zeros": 19109,
+            "sparsity": 51.83648003472222
+          },
+          "layer1.0.conv2": {
+            "numel": 36864,
+            "zeros": 16681,
+            "sparsity": 45.25010850694444
+          },
+          "layer1.1.conv1": {
+            "numel": 36864,
+            "zeros": 16747,
+            "sparsity": 45.42914496527778
+          },
+          "layer1.1.conv2": {
+            "numel": 36864,
+            "zeros": 16606,
+            "sparsity": 45.046657986111114
+          },
+          "layer2.0.conv1": {
+            "numel": 73728,
+            "zeros": 35337,
+            "sparsity": 47.928873697916664
+          },
+          "layer2.0.conv2": {
+            "numel": 147456,
+            "zeros": 77243,
+            "sparsity": 52.383761935763886
+          },
+          "layer2.0.shortcut.0": {
+            "numel": 8192,
+            "zeros": 2273,
+            "sparsity": 27.74658203125
+          },
+          "layer2.1.conv1": {
+            "numel": 147456,
+            "zeros": 80320,
+            "sparsity": 54.470486111111114
+          },
+          "layer2.1.conv2": {
+            "numel": 147456,
+            "zeros": 87544,
+            "sparsity": 59.36957465277778
+          },
+          "layer3.0.conv1": {
+            "numel": 294912,
+            "zeros": 177762,
+            "sparsity": 60.276285807291664
+          },
+          "layer3.0.conv2": {
+            "numel": 589824,
+            "zeros": 387136,
+            "sparsity": 65.63585069444444
+          },
+          "layer3.0.shortcut.0": {
+            "numel": 32768,
+            "zeros": 12962,
+            "sparsity": 39.556884765625
+          },
+          "layer3.1.conv1": {
+            "numel": 589824,
+            "zeros": 393099,
+            "sparsity": 66.64683024088542
+          },
+          "layer3.1.conv2": {
+            "numel": 589824,
+            "zeros": 471603,
+            "sparsity": 79.95656331380208
+          },
+          "layer4.0.conv1": {
+            "numel": 1179648,
+            "zeros": 1099259,
+            "sparsity": 93.18534003363715
+          },
+          "layer4.0.conv2": {
+            "numel": 2359296,
+            "zeros": 2345938,
+            "sparsity": 99.4338141547309
+          },
+          "layer4.0.shortcut.0": {
+            "numel": 131072,
+            "zeros": 103368,
+            "sparsity": 78.863525390625
+          },
+          "layer4.1.conv1": {
+            "numel": 2359296,
+            "zeros": 2351284,
+            "sparsity": 99.66040717230902
+          },
+          "layer4.1.conv2": {
+            "numel": 2359296,
+            "zeros": 2353119,
+            "sparsity": 99.73818461100261
+          },
+          "fc": {
+            "numel": 5120,
+            "zeros": 321,
+            "sparsity": 6.26953125
+          }
+        }
+      },
+      "latency_dense": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 22.8246568600116,
+        "std_ms": 3.7735209787867823,
+        "p50_ms": 21.318707000318682,
+        "p90_ms": 29.33200029992804
+      },
+      "latency_sparse": {
+        "batch_size": 1,
+        "threads": 1,
+        "mean_ms": 47.61237265998716,
+        "std_ms": 8.490429842833295,
+        "p50_ms": 44.20225299986669,
+        "p90_ms": 62.382832500179575,
+        "max_abs_err_vs_dense": 1.6689300537109375e-06
+      }
+    }
+  ]
+}

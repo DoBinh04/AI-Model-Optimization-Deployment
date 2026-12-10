@@ -1,0 +1,22 @@
+$ docker run -d -p 8000:8000 --name api fastapi-demo
+0edf2636821c
+$ curl localhost:8000/health
+{"status":"ok","version":"1.0.0","uptime_s":0.6}
+$ curl -X POST localhost:8000/items -d {"name":"book","price":12.5,"quantity":2}
+{"name":"book","price":12.5,"quantity":2,"id":1}
+$ curl localhost:8000/items
+[{"name":"book","price":12.5,"quantity":2,"id":1}]
+$ curl localhost:8000/items/99
+{"detail":"Item not found"} [HTTP 404]
+$ curl -X POST localhost:8000/items -d {"name":"","price":-1}
+[HTTP 422]
+$ curl -i localhost:8000/whoami
+HTTP/1.1 200 OK
+x-instance: 0edf2636821c
+{"instance":"0edf2636821c","hostname":"0edf2636821c","pid":1,"requests_served":7}
+
+$ docker exec api whoami
+appuser
+$ docker ps
+NAMES     IMAGE          STATUS                    PORTS
+api       fastapi-demo   Up 22 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp

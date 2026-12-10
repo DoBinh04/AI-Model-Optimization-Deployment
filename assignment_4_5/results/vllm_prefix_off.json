@@ -1,0 +1,79 @@
+{
+  "name": "vllm_prefix_off",
+  "args": {
+    "name": "vllm_prefix_off",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "none",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "shared_prefix",
+    "num_prompts": 64,
+    "batch_sizes": "1,8,32",
+    "max_tokens": 256,
+    "ignore_eos": false,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 48.00380805693567,
+  "mean_prompt_tokens": 2541.25,
+  "results": [
+    {
+      "batch_size": 1,
+      "num_prompts": 64,
+      "total_time_s": 44.37568048061803,
+      "output_tokens": 7432,
+      "output_tok_per_s": 167.47912188627902,
+      "mean_batch_latency_s": 0.693365634251677,
+      "per_request_tok_per_s": 167.48017822563313
+    },
+    {
+      "batch_size": 8,
+      "num_prompts": 64,
+      "total_time_s": 19.42800482083112,
+      "output_tokens": 8244,
+      "output_tok_per_s": 424.33590458864865,
+      "mean_batch_latency_s": 2.4284935922478326,
+      "per_request_tok_per_s": 53.04214119040361
+    },
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 10.994706813711673,
+      "output_tokens": 8248,
+      "output_tok_per_s": 750.1791670982793,
+      "mean_batch_latency_s": 5.4973352095112205,
+      "per_request_tok_per_s": 23.443176573447218
+    }
+  ],
+  "spec_metrics": null,
+  "sample_outputs": [
+    "To reset your API key, you can follow these steps:\n\n1. Log in to your ACME Cloud account.\n2. Navigate to the \"API Keys\" section in the left-hand menu.\n3. Locate the API key you want to reset.\n4. Click on the \"Reset\" button next to the API key.\n\nAfter resetting your API key, you will need to generate a new API key. You can do this by following the steps above, but this time, select \"Generate New Key\" instead of \"Reset\" when prompted.\n\nPlease note that resetting your API key will invalidate any existing API calls made with the old key. Make sure to securely store your new API key and keep it safe.",
+    "If your invoice is incorrect by $800, you should contact ACME Cloud's billing department immediately. Provide them with your invoice number and a detailed explanation of the discrepancy. They will investigate the issue and resolve it as soon as possible. If the dispute is significant, escalate it to a human agent for further assistance.",
+    "Yes, you can move your VM to another region. Please follow these steps:\n\n1. Log in to your ACME Cloud account.\n2. Navigate to the \"VMs\" section.\n3. Locate the VM you want to move.\n4. Click on the VM to open its details.\n5. In the \"Actions\" section, click on \"Move to another region.\"\n6. Select the new region where you want to move the VM.\n7. Confirm the move by clicking \"Move.\"\n\nPlease note that moving a VM to another region may incur additional costs. Always ensure you have the necessary resources and that the destination region supports the VM type and size you intend to use.",
+    "Our uptime SLA is 99.99% per the terms of our service agreement. For more detailed information, please refer to the SLA section in our service agreement."
+  ]
+}

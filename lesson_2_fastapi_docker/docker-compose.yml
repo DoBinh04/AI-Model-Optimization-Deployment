@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    image: fastapi-demo:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_VERSION=1.0.0
+    restart: unless-stopped

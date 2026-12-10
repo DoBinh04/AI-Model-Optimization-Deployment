@@ -1,0 +1,272 @@
+{
+  "n_eval_tokens": 2048,
+  "single_layer": {
+    "c_fc": {
+      "weights": [
+        {
+          "bits": 8,
+          "scheme": "sym",
+          "gran": "per-tensor",
+          "w_sqnr": 22.627971649169922,
+          "y_sqnr": 29.89161491394043
+        },
+        {
+          "bits": 8,
+          "scheme": "sym",
+          "gran": "per-channel",
+          "w_sqnr": 40.40531539916992,
+          "y_sqnr": 47.724143981933594
+        },
+        {
+          "bits": 8,
+          "scheme": "asym",
+          "gran": "per-tensor",
+          "w_sqnr": 25.14143943786621,
+          "y_sqnr": 32.50043487548828
+        },
+        {
+          "bits": 8,
+          "scheme": "asym",
+          "gran": "per-channel",
+          "w_sqnr": 41.44792556762695,
+          "y_sqnr": 48.786766052246094
+        },
+        {
+          "bits": 4,
+          "scheme": "sym",
+          "gran": "per-tensor",
+          "w_sqnr": 0.766006350517273,
+          "y_sqnr": 3.4821674823760986
+        },
+        {
+          "bits": 4,
+          "scheme": "sym",
+          "gran": "per-channel",
+          "w_sqnr": 15.586465835571289,
+          "y_sqnr": 22.38638687133789
+        },
+        {
+          "bits": 4,
+          "scheme": "asym",
+          "gran": "per-tensor",
+          "w_sqnr": 2.196089744567871,
+          "y_sqnr": 6.624329566955566
+        },
+        {
+          "bits": 4,
+          "scheme": "asym",
+          "gran": "per-channel",
+          "w_sqnr": 16.964336395263672,
+          "y_sqnr": 23.980152130126953
+        }
+      ],
+      "act_sqnr": {
+        "sym": 28.173080444335938,
+        "asym": 30.019044876098633
+      }
+    },
+    "c_proj": {
+      "weights": [
+        {
+          "bits": 8,
+          "scheme": "sym",
+          "gran": "per-tensor",
+          "w_sqnr": 15.993331909179688,
+          "y_sqnr": 16.829605102539062
+        },
+        {
+          "bits": 8,
+          "scheme": "sym",
+          "gran": "per-channel",
+          "w_sqnr": 33.95600128173828,
+          "y_sqnr": 34.80988311767578
+        },
+        {
+          "bits": 8,
+          "scheme": "asym",
+          "gran": "per-tensor",
+          "w_sqnr": 16.083200454711914,
+          "y_sqnr": 16.96026611328125
+        },
+        {
+          "bits": 8,
+          "scheme": "asym",
+          "gran": "per-channel",
+          "w_sqnr": 36.18444061279297,
+          "y_sqnr": 37.59745788574219
+        },
+        {
+          "bits": 4,
+          "scheme": "sym",
+          "gran": "per-tensor",
+          "w_sqnr": 0.5706726312637329,
+          "y_sqnr": 1.9284820556640625
+        },
+        {
+          "bits": 4,
+          "scheme": "sym",
+          "gran": "per-channel",
+          "w_sqnr": 12.217805862426758,
+          "y_sqnr": 9.724663734436035
+        },
+        {
+          "bits": 4,
+          "scheme": "asym",
+          "gran": "per-tensor",
+          "w_sqnr": 0.590670645236969,
+          "y_sqnr": 1.7901771068572998
+        },
+        {
+          "bits": 4,
+          "scheme": "asym",
+          "gran": "per-channel",
+          "w_sqnr": 13.746747970581055,
+          "y_sqnr": 13.734983444213867
+        }
+      ],
+      "act_sqnr": {
+        "sym": 16.897022247314453,
+        "asym": 22.682830810546875
+      }
+    }
+  },
+  "single_layer_latency_ms": {
+    "fp32 numpy (BLAS)": 37.61630004737526,
+    "fp32 torch": 5.422399961389601,
+    "W8 dequant + fp32 matmul": 73.00169998779893,
+    "W8A8 int32-acc numpy, sym W": 2414.089900092222,
+    "W8A8 int32-acc numpy, asym W": 2572.7312499657273
+  },
+  "single_layer_intpath_sqnr": {
+    "sym W": 36.900306701660156,
+    "asym W": 36.99062728881836
+  },
+  "fp32": {
+    "ppl": 24.534034608862065,
+    "MB": 474.7001953125,
+    "disk_MB": 474.74138927459717,
+    "latency_ms": 314.8362000938505
+  },
+  "weight_only": [
+    {
+      "name": "W8 sym per-tensor",
+      "ppl": 28.31455999121266,
+      "dppl": 3.7805253823505964,
+      "MB": 231.70037841796875,
+      "linear_MB": 81.31658935546875
+    },
+    {
+      "name": "W8 asym per-tensor",
+      "ppl": 25.3908367596163,
+      "dppl": 0.856802150754234,
+      "MB": 231.70042419433594,
+      "linear_MB": 81.31663513183594
+    },
+    {
+      "name": "W8 sym per-channel",
+      "ppl": 24.552988034560435,
+      "dppl": 0.018953425698370552,
+      "MB": 232.0166015625,
+      "linear_MB": 81.6328125
+    },
+    {
+      "name": "W8 asym per-channel",
+      "ppl": 24.627315910972897,
+      "dppl": 0.09328130211083163,
+      "MB": 232.095703125,
+      "linear_MB": 81.7119140625
+    },
+    {
+      "name": "W4 sym per-tensor",
+      "ppl": 6742.692207468691,
+      "dppl": 6718.1581728598285,
+      "MB": 191.20037841796875,
+      "linear_MB": 40.81658935546875
+    },
+    {
+      "name": "W4 asym per-tensor",
+      "ppl": 17518.559151734065,
+      "dppl": 17494.025117125202,
+      "MB": 191.20042419433594,
+      "linear_MB": 40.81663513183594
+    },
+    {
+      "name": "W4 sym per-channel",
+      "ppl": 37.441754865240696,
+      "dppl": 12.907720256378632,
+      "MB": 191.5166015625,
+      "linear_MB": 41.1328125
+    },
+    {
+      "name": "W4 asym per-channel",
+      "ppl": 31.26671136851831,
+      "dppl": 6.732676759656243,
+      "MB": 191.595703125,
+      "linear_MB": 41.2119140625
+    }
+  ],
+  "model_latency_ms": {
+    "fp32": 314.8362000938505,
+    "W8 dequant-on-the-fly": 1619.3829998373985,
+    "W8A8 dynamic (simulated)": 1926.9197001121938
+  },
+  "w8a8": [
+    {
+      "name": "dynamic, act asym per-tensor",
+      "ppl": 25.959977732877842,
+      "dppl": 1.4259431240157774
+    },
+    {
+      "name": "dynamic, act sym per-tensor",
+      "ppl": 30.523979345989513,
+      "dppl": 5.989944737127448
+    },
+    {
+      "name": "static PTQ, minmax, act asym",
+      "ppl": 25.85733908172684,
+      "dppl": 1.3233044728647734
+    },
+    {
+      "name": "static PTQ, minmax, act sym",
+      "ppl": 30.034238912290277,
+      "dppl": 5.500204303428212
+    },
+    {
+      "name": "static PTQ, percentile 99.99%, act asym",
+      "ppl": 36.347176363732764,
+      "dppl": 11.8131417548707
+    },
+    {
+      "name": "static PTQ, percentile 99.9%, act asym",
+      "ppl": 106.21490010200037,
+      "dppl": 81.6808654931383
+    }
+  ],
+  "widest_act_ranges": [
+    {
+      "layer": "transformer.h.2.mlp.c_proj",
+      "min": -0.1700407713651657,
+      "max": 62.9267463684082
+    },
+    {
+      "layer": "transformer.h.11.mlp.c_proj",
+      "min": -0.1700407713651657,
+      "max": 27.501873016357422
+    },
+    {
+      "layer": "transformer.h.11.attn.c_proj",
+      "min": -13.604453086853027,
+      "max": 13.642436981201172
+    },
+    {
+      "layer": "transformer.h.2.mlp.c_fc",
+      "min": -1.8536031246185303,
+      "max": 19.92111587524414
+    },
+    {
+      "layer": "transformer.h.1.mlp.c_proj",
+      "min": -0.1700407713651657,
+      "max": 17.840551376342773
+    }
+  ]
+}

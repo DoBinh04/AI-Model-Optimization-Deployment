@@ -1,0 +1,219 @@
+{
+  "env": {
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "threads": 6,
+    "torch": "2.15.0+cpu"
+  },
+  "rows": [
+    {
+      "checkpoint": "checkpoints/baseline.pt",
+      "sparsity": 0.0,
+      "max_abs_err_csr": 2.86102294921875e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 16.46982200014463,
+        "std_ms": 1.045718628464169,
+        "p50_ms": 16.432950000307756,
+        "p90_ms": 17.959209997934522
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 49.836188000117545,
+        "std_ms": 0.8113720304109179,
+        "p50_ms": 49.76315000385512,
+        "p90_ms": 51.00829000220983
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r1.pt",
+      "sparsity": 9.999998208583893,
+      "max_abs_err_csr": 3.814697265625e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 16.456459000255563,
+        "std_ms": 2.1217533718937003,
+        "p50_ms": 16.26600000236067,
+        "p90_ms": 17.170650002663024
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 47.81768800014106,
+        "std_ms": 0.868236868352349,
+        "p50_ms": 47.818949999054894,
+        "p90_ms": 48.890790000587
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r2.pt",
+      "sparsity": 19.999996417167786,
+      "max_abs_err_csr": 3.814697265625e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 16.092201000356,
+        "std_ms": 0.9086183067232829,
+        "p50_ms": 16.039349997299723,
+        "p90_ms": 17.517430003499612
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 50.7234939996124,
+        "std_ms": 4.549997419029869,
+        "p50_ms": 49.4557000019995,
+        "p90_ms": 55.31607999873813
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r3.pt",
+      "sparsity": 30.000003582832214,
+      "max_abs_err_csr": 3.337860107421875e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 18.255850999848917,
+        "std_ms": 1.9494667627519155,
+        "p50_ms": 17.794300001696683,
+        "p90_ms": 20.69891999635729
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 46.71013899955142,
+        "std_ms": 4.396837056455779,
+        "p50_ms": 46.06429999694228,
+        "p90_ms": 48.5399499979394
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r4.pt",
+      "sparsity": 40.00000179141611,
+      "max_abs_err_csr": 3.337860107421875e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 15.901019000230008,
+        "std_ms": 1.3320153368340057,
+        "p50_ms": 15.906149998045294,
+        "p90_ms": 16.729150000901427
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 43.54316999997536,
+        "std_ms": 0.8338804176662914,
+        "p50_ms": 43.47319999578758,
+        "p90_ms": 44.460009999602335
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r5.pt",
+      "sparsity": 50.0,
+      "max_abs_err_csr": 3.814697265625e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 17.101463000508375,
+        "std_ms": 3.5779908068166284,
+        "p50_ms": 16.48245000251336,
+        "p90_ms": 17.846339996322058
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 42.69135699985782,
+        "std_ms": 1.0231946315045917,
+        "p50_ms": 42.630100000678794,
+        "p90_ms": 44.02967000423814
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r6.pt",
+      "sparsity": 59.99999820858389,
+      "max_abs_err_csr": 5.245208740234375e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 16.87948700011475,
+        "std_ms": 1.2935130477798045,
+        "p50_ms": 16.756550001446158,
+        "p90_ms": 18.24258999840822
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 41.151780999935,
+        "std_ms": 3.8118262301704515,
+        "p50_ms": 40.646099998411955,
+        "p90_ms": 41.83813000126975
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r7.pt",
+      "sparsity": 69.99999641716778,
+      "max_abs_err_csr": 2.86102294921875e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 17.45040899986634,
+        "std_ms": 1.2995087577654645,
+        "p50_ms": 17.177949997858377,
+        "p90_ms": 19.030750001547858
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 40.6908990003285,
+        "std_ms": 6.701142954729841,
+        "p50_ms": 38.94494999985909,
+        "p90_ms": 44.68229000485735
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r8.pt",
+      "sparsity": 80.00000358283222,
+      "max_abs_err_csr": 2.384185791015625e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 16.646264999944833,
+        "std_ms": 1.331657192149412,
+        "p50_ms": 16.386799998144852,
+        "p90_ms": 18.048270002327627
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 34.013435000015306,
+        "std_ms": 0.6200534766294744,
+        "p50_ms": 33.99435000028461,
+        "p90_ms": 34.80243000012706
+      }
+    },
+    {
+      "checkpoint": "checkpoints\\pruned_additive_r9.pt",
+      "sparsity": 90.00000179141611,
+      "max_abs_err_csr": 3.6619603633880615e-06,
+      "dense_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 17.192888999852585,
+        "std_ms": 5.776486818723291,
+        "p50_ms": 16.42014999742969,
+        "p90_ms": 17.78095999834477
+      },
+      "csr_bs1": {
+        "batch_size": 1,
+        "threads": 6,
+        "mean_ms": 27.425183000523248,
+        "std_ms": 0.4895247768722605,
+        "p50_ms": 27.430699999968056,
+        "p90_ms": 28.038770002603997
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "hf_fa2",
+  "args": {
+    "name": "hf_fa2",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "attn": "flash_attention_2",
+    "use_cache": 1,
+    "assistant_model": null,
+    "workload": "mixed",
+    "num_prompts": 8,
+    "max_new_tokens": 256,
+    "out_dir": "results"
+  },
+  "dtype": "torch.bfloat16",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "results": [
+    {
+      "batch_size": 1,
+      "output_tokens": 2048,
+      "total_time_s": 58.47946673305705,
+      "output_tok_per_s": 35.02083918358158,
+      "per_request_tok_per_s": 35.032161169049324,
+      "mean_ttft_ms": 36.9088695733808,
+      "peak_mem_gb": 3.108276736
+    }
+  ]
+}

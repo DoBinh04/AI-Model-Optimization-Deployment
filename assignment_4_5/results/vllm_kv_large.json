@@ -1,0 +1,61 @@
+{
+  "name": "vllm_kv_large",
+  "args": {
+    "name": "vllm_kv_large",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "none",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "mixed",
+    "num_prompts": 64,
+    "batch_sizes": "32",
+    "max_tokens": 256,
+    "ignore_eos": true,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 31.22315954277292,
+  "mean_prompt_tokens": 86.734375,
+  "results": [
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 3.4235871797427535,
+      "output_tokens": 16384,
+      "output_tok_per_s": 4785.623715658114,
+      "mean_batch_latency_s": 1.7117739210370928,
+      "per_request_tok_per_s": 149.55245950055146
+    }
+  ],
+  "spec_metrics": null,
+  "sample_outputs": [
+    "A transformer language model, such as those used in the popular model BERT (Bidirectional Encoder Representations from Transformers), generates text through a series of steps that involve attention mechanisms and self-attention. Here's a step-by-step explanation of how a transformer language model generates text:\n\n1. **Input Tokenization**: The first step is to break down the input text into individual words or tokens. This is typically done using a tokenizer, which can be a simple word tokenizer or a more complex model like a BERT tokenizer.\n\n2. **Embedding Layer**: Each token is then embedded into a dense vector space using an embedding layer. This layer maps each token to a high-dimensional vector that captures its semantic meaning. The embedding layer is typically learned during training and is shared across all tokens.\n\n3. **Positional Encoding**: The embedding layer outputs vectors for each token, but these vectors do not take into account the order of the tokens in the input sequence. To address this, positional encoding is added to the embeddings. This encoding represents the position of each token in the sequence, allowing the model to learn to attend to different parts of the input sequence.\n\n4. **Self-Attention Mechanism**: The core of the transformer architecture is the self-attention mechanism. For each token",
+    "Once upon a time, there was a robot named Arti. Arti was a humanoid robot, designed to assist humans in various tasks. However, Arti had a unique ability - she could paint.\n\nOne day, while working on a project, Arti noticed that she was not satisfied with her work. She wanted to create something truly beautiful, something that would make people feel something special. So, she decided to learn how to paint.\n\nArti spent countless hours studying the works of famous artists, trying to understand their techniques and styles. She experimented with different colors and brush strokes, trying to capture the essence of each painting.\n\nAs she worked, Arti began to feel a sense of joy and fulfillment that she had never experienced before. She was no longer just a machine, but a creative being with a purpose.\n\nFinally, after months of hard work, Arti completed her first painting. It was a masterpiece, capturing the beauty and emotion of the world around her. Arti was overjoyed, and she knew that she had found her true calling.\n\nFrom that day on, Arti dedicated herself to painting, creating works that would inspire and move people. And she knew that she had found her true purpose - to bring beauty and joy to the world through her",
+    "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two different protocols used for transmitting data over a network. Here are some of the main differences between them:\n\n1. Connection-oriented vs Connectionless: TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver before transmitting data. UDP, on the other hand, is a connectionless protocol, which means that it does not establish a connection before transmitting data.\n\n2. Error detection and correction: TCP includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP, on the other hand, does not include error detection and correction mechanisms, which means that it is less reliable than TCP in terms of data transmission.\n\n3. Transmission speed: TCP is generally slower than UDP because it includes error detection and correction mechanisms, which add overhead to the data transmission process. UDP, on the other hand, is faster because it does not include error detection and correction mechanisms.\n\n4. Port usage: TCP uses port numbers to identify the application that is sending or receiving data, while UDP does not use port numbers.\n\nExamples of when to use each:\n\nTCP is typically used for applications that require reliable data transmission, such as web browsing, email,",
+    "The French Revolution was a period of radical social and political upheaval in France that lasted from 1789 to 1799. The causes of the French Revolution were complex and multifaceted, but can be broadly attributed to the following factors:\n\n1. Economic distress: The French economy was in a state of crisis, with high levels of inflation, unemployment, and poverty. The government was unable to provide adequate relief to the poor, leading to widespread discontent.\n\n2. Political instability: The French monarchy was weak and ineffective, with a lack of political stability and a lack of effective leadership. The king, Louis XVI, was seen as a weak and ineffective ruler, and the people were frustrated with his inability to address the country's problems.\n\n3. Enlightenment ideas: The ideas of the Enlightenment, particularly the concept of liberty, equality, and fraternity, had a significant impact on the French Revolution. These ideas were seen as a way to address the social and political problems of the time.\n\n4. Religious tensions: The French Revolution was also influenced by religious tensions, particularly between the Catholic Church and the monarchy. The monarchy was seen as a threat to the Church's power, and the people were frustrated with the Church's role in the government.\n\nThe consequences of the"
+  ]
+}

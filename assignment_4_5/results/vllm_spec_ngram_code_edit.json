@@ -1,0 +1,93 @@
+{
+  "name": "vllm_spec_ngram_code_edit",
+  "args": {
+    "name": "vllm_spec_ngram_code_edit",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "ngram",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "code_edit",
+    "num_prompts": 64,
+    "batch_sizes": "1,8,32",
+    "max_tokens": 256,
+    "ignore_eos": false,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false,
+    "speculative_config": {
+      "method": "ngram",
+      "num_speculative_tokens": 5,
+      "prompt_lookup_max": 4,
+      "prompt_lookup_min": 1
+    }
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 42.3972019162029,
+  "mean_prompt_tokens": 222.625,
+  "results": [
+    {
+      "batch_size": 1,
+      "num_prompts": 64,
+      "total_time_s": 45.00201003672555,
+      "output_tokens": 14712,
+      "output_tok_per_s": 326.9187306965562,
+      "mean_batch_latency_s": 0.7031505320701399,
+      "per_request_tok_per_s": 326.92146207047136
+    },
+    {
+      "batch_size": 8,
+      "num_prompts": 64,
+      "total_time_s": 11.4993925858289,
+      "output_tokens": 14712,
+      "output_tok_per_s": 1279.371922490072,
+      "mean_batch_latency_s": 1.4374142556916922,
+      "per_request_tok_per_s": 159.92258257476567
+    },
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 4.540125075727701,
+      "output_tokens": 14712,
+      "output_tok_per_s": 3240.4393611649407,
+      "mean_batch_latency_s": 2.2700470390263945,
+      "per_request_tok_per_s": 101.26442141859387
+    }
+  ],
+  "spec_metrics": {
+    "vllm:spec_decode_num_drafts": 20818,
+    "vllm:spec_decode_num_draft_tokens": 104090,
+    "vllm:spec_decode_num_accepted_tokens": 24311,
+    "vllm:spec_decode_num_verified_tokens": 104090,
+    "vllm:spec_decode_num_verified_tokens_per_pos": 104090,
+    "acceptance_rate": 0.2335574983187626,
+    "mean_accepted_length": 2.1677874915938133
+  },
+  "sample_outputs": [
+    "```python\ndef process_orders(orders: list, discounts: dict, tax_rate: float) -> list:\n    results = []\n    for order in orders:\n        total = 0\n        for item in order[\"items\"]:\n            price = item[\"price\"] * item[\"quantity\"]\n            if item[\"sku\"] in discounts:\n                price = price * (1 - discounts[item[\"sku\"]])\n            total += price\n        total = total * (1 + tax_rate)\n        results.append({\"order_id\": order[\"id\"], \"customer\": order[\"customer\"], \"total\": round(total, 2)})\n    return results\n\n\ndef summarize(results: list) -> list:\n    by_customer = {}\n    for r in results:\n        by_customer.setdefault(r[\"customer\"], 0)\n        by_customer[r[\"customer\"]] += r[\"total\"]\n    return sorted(by_customer.items(), key=lambda kv: kv[1], reverse=True)\n```",
+    "```python\ndef process_orders(orders, discounts, tax_rate):\n    results = []\n    for order in orders:\n        total = 0\n        for item in order[\"items\"]:\n            price = item[\"price\"] * item[\"quantity\"]\n            if item[\"sku\"] in discounts:\n                price = price * (1 - discounts[item[\"sku\"]])\n            total += price\n        total = total * (1 + tax_rate)\n        results.append({\"order_id\": order[\"id\"], \"customer\": order[\"customer\"], \"total\": round(total, 2)})\n    return results\n\n\ndef summarize(results):\n    by_customer = {}\n    for r in results:\n        by_customer.setdefault(r[\"customer\"], 0)\n        by_customer[r[\"customer\"]] += r[\"total\"]\n    return sorted(by_customer.items(), key=lambda kv: kv[1], reverse=True)\n```",
+    "To add logging statements to every function in the provided code, we can use Python's built-in `logging` module. This module allows us to log messages at different levels (e.g., DEBUG, INFO, WARNING, ERROR, CRITICAL) and to specify the log file where the messages will be written.\n\nHere is the updated code with logging statements added to every function:\n\n```python\nimport logging\n\n# Configure logging\nlogging.basicConfig(filename='app.log', level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')\n\ndef process_orders(orders, discounts, tax_rate):\n    results = []\n    for order in orders:\n        total = 0\n        for item in order[\"items\"]:\n            price = item[\"price\"] * item[\"quantity\"]\n            if item[\"sku\"] in discounts:\n                price = price * (1 - discounts[item[\"sku\"]])\n            total += price\n        total = total * (1 + tax_rate)\n        results.append({\"order_id\": order[\"id\"], \"customer\": order[\"customer\"], \"total\": round(total, 2)})\n    return results\n\ndef summarize(results):\n    by_customer = {}\n    for r in results:\n        by_customer.setdefault(r[\"customer\"], 0)\n        by_customer",
+    "To convert the given Python code to use dataclasses for `Order` and `Item`, we need to define the dataclasses for `Order` and `Item`. Then, we can modify the `process_orders` function to use these dataclasses. Finally, we can modify the `summarize` function to work with the new dataclasses.\n\nHere is the updated code:\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Item:\n    sku: str\n    price: float\n    quantity: int\n\n@dataclass\nclass Order:\n    id: int\n    customer: str\n    items: list[Item]\n\ndef process_orders(orders, discounts, tax_rate):\n    results = []\n    for order in orders:\n        total = 0\n        for item in order.items:\n            price = item.price * item.quantity\n            if item.sku in discounts:\n                price = price * (1 - discounts[item.sku])\n            total += price\n        total = total * (1 + tax_rate)\n        results.append({\"order_id\": order.id, \"customer\": order.customer, \"total\": round(total, 2)})\n    return results\n\ndef summarize(results):\n    by_customer = {}\n    for r in results:\n"
+  ]
+}

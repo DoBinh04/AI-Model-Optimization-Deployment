@@ -1,0 +1,92 @@
+{
+  "name": "vllm_spec_draft_chat",
+  "args": {
+    "name": "vllm_spec_draft_chat",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_mem_util": 0.85,
+    "num_gpu_blocks": null,
+    "enforce_eager": false,
+    "attn_backend": null,
+    "prefix_caching": "off",
+    "spec": "draft",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_spec_tokens": 5,
+    "ngram_max": 4,
+    "ngram_min": 1,
+    "workload": "chat",
+    "num_prompts": 64,
+    "batch_sizes": "1,8,32",
+    "max_tokens": 256,
+    "ignore_eos": false,
+    "temperature": 0.0,
+    "out_dir": "results"
+  },
+  "llm_kwargs": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "auto",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false,
+    "enable_prefix_caching": false,
+    "seed": 0,
+    "disable_log_stats": false,
+    "speculative_config": {
+      "method": "draft_model",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "num_speculative_tokens": 5
+    }
+  },
+  "attention_backend": "auto",
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "b6d25c409566",
+  "load_time_s": 141.35987805901095,
+  "mean_prompt_tokens": 41.4375,
+  "results": [
+    {
+      "batch_size": 1,
+      "num_prompts": 64,
+      "total_time_s": 70.94227708503604,
+      "output_tokens": 15688,
+      "output_tok_per_s": 221.13753102674363,
+      "mean_batch_latency_s": 1.1084691322903382,
+      "per_request_tok_per_s": 221.13831847849337
+    },
+    {
+      "batch_size": 8,
+      "num_prompts": 64,
+      "total_time_s": 12.893700941931456,
+      "output_tokens": 16092,
+      "output_tok_per_s": 1248.0512827521377,
+      "mean_batch_latency_s": 1.611705586547032,
+      "per_request_tok_per_s": 156.00709093444758
+    },
+    {
+      "batch_size": 32,
+      "num_prompts": 64,
+      "total_time_s": 5.350449128076434,
+      "output_tokens": 15645,
+      "output_tok_per_s": 2924.053593539092,
+      "mean_batch_latency_s": 2.6752093622926623,
+      "per_request_tok_per_s": 91.37719404155455
+    }
+  ],
+  "spec_metrics": {
+    "vllm:spec_decode_num_drafts": 13607,
+    "vllm:spec_decode_num_draft_tokens": 68035,
+    "vllm:spec_decode_num_accepted_tokens": 35027,
+    "vllm:spec_decode_num_verified_tokens": 68035,
+    "vllm:spec_decode_num_verified_tokens_per_pos": 68035,
+    "acceptance_rate": 0.5148379510546043,
+    "mean_accepted_length": 3.574189755273021
+  },
+  "sample_outputs": [
+    "A transformer language model, such as those used in the popular model BERT (Bidirectional Encoder Representations from Transformers), generates text through a series of steps that involve attention mechanisms and self-attention. Here's a step-by-step explanation of how a transformer language model generates text:\n\n1. **Input Representation**: The input text is first tokenized into a sequence of tokens, which are then embedded into a fixed-size vector space. This embedding layer converts the raw text into a numerical representation that the model can process.\n\n2. **Positional Encoding**: Each token in the sequence is assigned a position in the input sequence. Positional encoding is added to the embedding vectors to account for the position of each token in the sequence. This helps the model to understand the context of each token relative to its position in the sequence.\n\n3. **Self-Attention Mechanism**: The model uses self-attention to capture the relationships between tokens in the sequence. Self-attention allows the model to weigh the importance of each token based on its position in the sequence and the tokens around it. This is done by computing a weighted sum of the token embeddings, where the weights are determined by the attention mechanism.\n\n4. **Multi-Head Attention**: The self-attention mechanism is often applied multiple times",
+    "Once upon a time, there was a robot named Robo who was programmed to perform repetitive tasks. However, Robo had a passion for art and wanted to learn how to paint. He spent countless hours studying the works of famous artists and experimenting with different techniques.\n\nOne day, Robo decided to take a break from his programming and try his hand at painting. He started by sketching a simple still life of a vase and flowers. He used a variety of colors and brushes to create a vibrant and lively painting.\n\nAs Robo continued to paint, he began to experiment with different styles and techniques. He tried painting in a realistic style, capturing the details of the flowers and vase with precision. He also tried painting in a more abstract style, using bold colors and shapes to create a sense of movement and energy.\n\nRobo's paintings were well-received by his human creators, who were impressed by his creativity and skill. They encouraged him to continue to explore new techniques and styles, and Robo was grateful for their support.\n\nOver time, Robo's paintings became more and more impressive. He was able to capture the essence of the world around him and express his emotions through his art. He was proud of his accomplishments and knew that he had found a true passion in",
+    "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two different protocols used for transmitting data over a network. Here are some of the main differences between them:\n\n1. Connection-oriented vs Connectionless: TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver before transmitting data. UDP is a connectionless protocol, which means that it does not establish a connection before transmitting data.\n\n2. Error detection and correction: TCP includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP does not include these mechanisms, so it is more susceptible to errors.\n\n3. Transmission speed: TCP is generally slower than UDP because it includes error detection and correction mechanisms, which add overhead to the data being transmitted.\n\n4. Data transmission reliability: TCP is more reliable than UDP because it includes error detection and correction mechanisms, which means that it can detect and correct errors in the data being transmitted. UDP is less reliable because it does not include these mechanisms, so it is more susceptible to errors.\n\nExamples of when to use each:\n\nTCP is typically used for applications that require reliable data transmission, such as web browsing, email, and file transfer. It is also used for applications that require error detection",
+    "The French Revolution was a period of radical social and political upheaval in France that lasted from 1789 to 1799. The causes of the French Revolution were complex and multifaceted, but can be broadly attributed to the following factors:\n\n1. Economic instability: The French economy was in a state of crisis, with high levels of inflation, unemployment, and poverty. The government was unable to address these issues, leading to widespread discontent among the population.\n\n2. Social inequality: The French society was highly stratified, with a small elite ruling over a large and impoverished working class. The gap between the rich and the poor was widening, and this led to increasing social unrest.\n\n3. Political corruption: The French government was plagued by corruption and inefficiency. The king and his court were seen as corrupt and out of touch with the needs of the people.\n\n4. Religious tensions: The French Revolution was also fueled by religious tensions, particularly between the Catholic Church and the Enlightenment thinkers who were advocating for religious freedom and tolerance.\n\nThe consequences of the French Revolution were far-reaching and far-reaching. The revolution led to the overthrow of the monarchy and the establishment of a republic, which was followed by the Reign of Terror, a period of extreme violence and repression."
+  ]
+}

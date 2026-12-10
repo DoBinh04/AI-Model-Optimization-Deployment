@@ -1,0 +1,722 @@
+{
+  "one_shot": [
+    {
+      "sparsity": 10.0,
+      "ours_sparsity": 9.999998208583893,
+      "torch_sparsity": 9.999998208583893,
+      "acc_ours": 94.1,
+      "acc_torch": 94.1,
+      "time_ours_s": 0.18721018299993375,
+      "time_torch_s": 0.15015466700015168,
+      "max_abs_weight_diff": 0.0,
+      "identical": true,
+      "n_diff": 0,
+      "diff_pct": 0.0,
+      "diff_at_threshold_ties": 0,
+      "threshold": 0.0005011617322452366,
+      "pruned_set_iou": 1.0,
+      "per_layer": {
+        "conv1": {
+          "ours": 0.46296296641230583,
+          "torch": 0.46296296641230583,
+          "diff": 0
+        },
+        "layer1.0.conv1": {
+          "ours": 2.145724929869175,
+          "torch": 2.145724929869175,
+          "diff": 0
+        },
+        "layer1.0.conv2": {
+          "ours": 1.63845494389534,
+          "torch": 1.63845494389534,
+          "diff": 0
+        },
+        "layer1.1.conv1": {
+          "ours": 1.79578997194767,
+          "torch": 1.79578997194767,
+          "diff": 0
+        },
+        "layer1.1.conv2": {
+          "ours": 1.730685867369175,
+          "torch": 1.730685867369175,
+          "diff": 0
+        },
+        "layer2.0.conv1": {
+          "ours": 1.86767578125,
+          "torch": 1.86767578125,
+          "diff": 0
+        },
+        "layer2.0.conv2": {
+          "ours": 2.091471292078495,
+          "torch": 2.091471292078495,
+          "diff": 0
+        },
+        "layer2.0.shortcut.0": {
+          "ours": 1.025390625,
+          "torch": 1.025390625,
+          "diff": 0
+        },
+        "layer2.1.conv1": {
+          "ours": 2.240668423473835,
+          "torch": 2.240668423473835,
+          "diff": 0
+        },
+        "layer2.1.conv2": {
+          "ours": 2.504475973546505,
+          "torch": 2.504475973546505,
+          "diff": 0
+        },
+        "layer3.0.conv1": {
+          "ours": 2.523125521838665,
+          "torch": 2.523125521838665,
+          "diff": 0
+        },
+        "layer3.0.conv2": {
+          "ours": 2.866617776453495,
+          "torch": 2.866617776453495,
+          "diff": 0
+        },
+        "layer3.0.shortcut.0": {
+          "ours": 1.470947265625,
+          "torch": 1.470947265625,
+          "diff": 0
+        },
+        "layer3.1.conv1": {
+          "ours": 3.01496721804142,
+          "torch": 3.01496721804142,
+          "diff": 0
+        },
+        "layer3.1.conv2": {
+          "ours": 3.97694893181324,
+          "torch": 3.97694893181324,
+          "diff": 0
+        },
+        "layer4.0.conv1": {
+          "ours": 5.715348944067955,
+          "torch": 5.715348944067955,
+          "diff": 0
+        },
+        "layer4.0.conv2": {
+          "ours": 10.43345108628273,
+          "torch": 10.43345108628273,
+          "diff": 0
+        },
+        "layer4.0.shortcut.0": {
+          "ours": 3.62548828125,
+          "torch": 3.62548828125,
+          "diff": 0
+        },
+        "layer4.1.conv1": {
+          "ours": 12.241702526807785,
+          "torch": 12.241702526807785,
+          "diff": 0
+        },
+        "layer4.1.conv2": {
+          "ours": 18.18152517080307,
+          "torch": 18.18152517080307,
+          "diff": 0
+        },
+        "fc": {
+          "ours": 0.3125000046566129,
+          "torch": 0.3125000046566129,
+          "diff": 0
+        }
+      }
+    },
+    {
+      "sparsity": 30.0,
+      "ours_sparsity": 30.000003582832214,
+      "torch_sparsity": 30.000003582832214,
+      "acc_ours": 94.13,
+      "acc_torch": 94.13,
+      "time_ours_s": 0.025594431000172335,
+      "time_torch_s": 0.018339376000312768,
+      "max_abs_weight_diff": 0.0,
+      "identical": true,
+      "n_diff": 0,
+      "diff_pct": 0.0,
+      "diff_at_threshold_ties": 0,
+      "threshold": 0.0015814155340194702,
+      "pruned_set_iou": 1.0,
+      "per_layer": {
+        "conv1": {
+          "ours": 1.3310185633599758,
+          "torch": 1.3310185633599758,
+          "diff": 0
+        },
+        "layer1.0.conv1": {
+          "ours": 6.73828125,
+          "torch": 6.73828125,
+          "diff": 0
+        },
+        "layer1.0.conv2": {
+          "ours": 5.47417551279068,
+          "torch": 5.47417551279068,
+          "diff": 0
+        },
+        "layer1.1.conv1": {
+          "ours": 5.51486536860466,
+          "torch": 5.51486536860466,
+          "diff": 0
+        },
+        "layer1.1.conv2": {
+          "ours": 5.57996965944767,
+          "torch": 5.57996965944767,
+          "diff": 0
+        },
+        "layer2.0.conv1": {
+          "ours": 5.85123710334301,
+          "torch": 5.85123710334301,
+          "diff": 0
+        },
+        "layer2.0.conv2": {
+          "ours": 6.5748430788517,
+          "torch": 6.5748430788517,
+          "diff": 0
+        },
+        "layer2.0.shortcut.0": {
+          "ours": 3.13720703125,
+          "torch": 3.13720703125,
+          "diff": 0
+        },
+        "layer2.1.conv1": {
+          "ours": 7.11534321308136,
+          "torch": 7.11534321308136,
+          "diff": 0
+        },
+        "layer2.1.conv2": {
+          "ours": 7.81046524643898,
+          "torch": 7.81046524643898,
+          "diff": 0
+        },
+        "layer3.0.conv1": {
+          "ours": 8.0091692507267,
+          "torch": 8.0091692507267,
+          "diff": 0
+        },
+        "layer3.0.conv2": {
+          "ours": 9.11356583237648,
+          "torch": 9.11356583237648,
+          "diff": 0
+        },
+        "layer3.0.shortcut.0": {
+          "ours": 4.5562744140625,
+          "torch": 4.5562744140625,
+          "diff": 0
+        },
+        "layer3.1.conv1": {
+          "ours": 9.53250452876091,
+          "torch": 9.53250452876091,
+          "diff": 0
+        },
+        "layer3.1.conv2": {
+          "ours": 12.60867714881897,
+          "torch": 12.60867714881897,
+          "diff": 0
+        },
+        "layer4.0.conv1": {
+          "ours": 17.8680419921875,
+          "torch": 17.8680419921875,
+          "diff": 0
+        },
+        "layer4.0.conv2": {
+          "ours": 32.028451561927795,
+          "torch": 32.028451561927795,
+          "diff": 0
+        },
+        "layer4.0.shortcut.0": {
+          "ours": 11.27777099609375,
+          "torch": 11.27777099609375,
+          "diff": 0
+        },
+        "layer4.1.conv1": {
+          "ours": 37.09059953689575,
+          "torch": 37.09059953689575,
+          "diff": 0
+        },
+        "layer4.1.conv2": {
+          "ours": 52.49960422515869,
+          "torch": 52.49960422515869,
+          "diff": 0
+        },
+        "fc": {
+          "ours": 0.9570312686264515,
+          "torch": 0.9570312686264515,
+          "diff": 0
+        }
+      }
+    },
+    {
+      "sparsity": 50.0,
+      "ours_sparsity": 50.0,
+      "torch_sparsity": 50.0,
+      "acc_ours": 93.93,
+      "acc_torch": 93.93,
+      "time_ours_s": 0.030643374000192125,
+      "time_torch_s": 0.026283371999852534,
+      "max_abs_weight_diff": 0.0,
+      "identical": true,
+      "n_diff": 0,
+      "diff_pct": 0.0,
+      "diff_at_threshold_ties": 0,
+      "threshold": 0.002969183959066868,
+      "pruned_set_iou": 1.0,
+      "per_layer": {
+        "conv1": {
+          "ours": 2.1990740671753883,
+          "torch": 2.1990740671753883,
+          "diff": 0
+        },
+        "layer1.0.conv1": {
+          "ours": 12.52170205116272,
+          "torch": 12.52170205116272,
+          "diff": 0
+        },
+        "layer1.0.conv2": {
+          "ours": 10.2918840944767,
+          "torch": 10.2918840944767,
+          "diff": 0
+        },
+        "layer1.1.conv1": {
+          "ours": 10.4736328125,
+          "torch": 10.4736328125,
+          "diff": 0
+        },
+        "layer1.1.conv2": {
+          "ours": 10.55501326918602,
+          "torch": 10.55501326918602,
+          "diff": 0
+        },
+        "layer2.0.conv1": {
+          "ours": 11.13552525639534,
+          "torch": 11.13552525639534,
+          "diff": 0
+        },
+        "layer2.0.conv2": {
+          "ours": 12.37521693110466,
+          "torch": 12.37521693110466,
+          "diff": 0
+        },
+        "layer2.0.shortcut.0": {
+          "ours": 5.712890625,
+          "torch": 5.712890625,
+          "diff": 0
+        },
+        "layer2.1.conv1": {
+          "ours": 13.20868581533432,
+          "torch": 13.20868581533432,
+          "diff": 0
+        },
+        "layer2.1.conv2": {
+          "ours": 14.57722932100296,
+          "torch": 14.57722932100296,
+          "diff": 0
+        },
+        "layer3.0.conv1": {
+          "ours": 14.83798623085022,
+          "torch": 14.83798623085022,
+          "diff": 0
+        },
+        "layer3.0.conv2": {
+          "ours": 16.99032336473465,
+          "torch": 16.99032336473465,
+          "diff": 0
+        },
+        "layer3.0.shortcut.0": {
+          "ours": 8.514404296875,
+          "torch": 8.514404296875,
+          "diff": 0
+        },
+        "layer3.1.conv1": {
+          "ours": 17.82633513212204,
+          "torch": 17.82633513212204,
+          "diff": 0
+        },
+        "layer3.1.conv2": {
+          "ours": 23.4344482421875,
+          "torch": 23.4344482421875,
+          "diff": 0
+        },
+        "layer4.0.conv1": {
+          "ours": 32.86607563495636,
+          "torch": 32.86607563495636,
+          "diff": 0
+        },
+        "layer4.0.conv2": {
+          "ours": 55.697888135910034,
+          "torch": 55.697888135910034,
+          "diff": 0
+        },
+        "layer4.0.shortcut.0": {
+          "ours": 20.989227294921875,
+          "torch": 20.989227294921875,
+          "diff": 0
+        },
+        "layer4.1.conv1": {
+          "ours": 62.72307634353638,
+          "torch": 62.72307634353638,
+          "diff": 0
+        },
+        "layer4.1.conv2": {
+          "ours": 80.47922253608704,
+          "torch": 80.47922253608704,
+          "diff": 0
+        },
+        "fc": {
+          "ours": 1.777343824505806,
+          "torch": 1.777343824505806,
+          "diff": 0
+        }
+      }
+    },
+    {
+      "sparsity": 70.0,
+      "ours_sparsity": 69.99999641716778,
+      "torch_sparsity": 69.99999641716778,
+      "acc_ours": 85.75,
+      "acc_torch": 85.75,
+      "time_ours_s": 0.036349616999814316,
+      "time_torch_s": 0.032172177999655105,
+      "max_abs_weight_diff": 0.0,
+      "identical": true,
+      "n_diff": 0,
+      "diff_pct": 0.0,
+      "diff_at_threshold_ties": 0,
+      "threshold": 0.005351128987967968,
+      "pruned_set_iou": 1.0,
+      "per_layer": {
+        "conv1": {
+          "ours": 3.7615742534399033,
+          "torch": 3.7615742534399033,
+          "diff": 0
+        },
+        "layer1.0.conv1": {
+          "ours": 22.13812917470932,
+          "torch": 22.13812917470932,
+          "diff": 0
+        },
+        "layer1.0.conv2": {
+          "ours": 18.47601979970932,
+          "torch": 18.47601979970932,
+          "diff": 0
+        },
+        "layer1.1.conv1": {
+          "ours": 18.73372346162796,
+          "torch": 18.73372346162796,
+          "diff": 0
+        },
+        "layer1.1.conv2": {
+          "ours": 18.8259556889534,
+          "torch": 18.8259556889534,
+          "diff": 0
+        },
+        "layer2.0.conv1": {
+          "ours": 19.66688334941864,
+          "torch": 19.66688334941864,
+          "diff": 0
+        },
+        "layer2.0.conv2": {
+          "ours": 22.26426899433136,
+          "torch": 22.26426899433136,
+          "diff": 0
+        },
+        "layer2.0.shortcut.0": {
+          "ours": 10.48583984375,
+          "torch": 10.48583984375,
+          "diff": 0
+        },
+        "layer2.1.conv1": {
+          "ours": 23.468017578125,
+          "torch": 23.468017578125,
+          "diff": 0
+        },
+        "layer2.1.conv2": {
+          "ours": 25.98537802696228,
+          "torch": 25.98537802696228,
+          "diff": 0
+        },
+        "layer3.0.conv1": {
+          "ours": 26.31089985370636,
+          "torch": 26.31089985370636,
+          "diff": 0
+        },
+        "layer3.0.conv2": {
+          "ours": 30.11440634727478,
+          "torch": 30.11440634727478,
+          "diff": 0
+        },
+        "layer3.0.shortcut.0": {
+          "ours": 15.2618408203125,
+          "torch": 15.2618408203125,
+          "diff": 0
+        },
+        "layer3.1.conv1": {
+          "ours": 31.47481381893158,
+          "torch": 31.47481381893158,
+          "diff": 0
+        },
+        "layer3.1.conv2": {
+          "ours": 40.85659384727478,
+          "torch": 40.85659384727478,
+          "diff": 0
+        },
+        "layer4.0.conv1": {
+          "ours": 55.500370264053345,
+          "torch": 55.500370264053345,
+          "diff": 0
+        },
+        "layer4.0.conv2": {
+          "ours": 81.92130327224731,
+          "torch": 81.92130327224731,
+          "diff": 0
+        },
+        "layer4.0.shortcut.0": {
+          "ours": 36.789703369140625,
+          "torch": 36.789703369140625,
+          "diff": 0
+        },
+        "layer4.1.conv1": {
+          "ours": 87.29298710823059,
+          "torch": 87.29298710823059,
+          "diff": 0
+        },
+        "layer4.1.conv2": {
+          "ours": 96.76017761230469,
+          "torch": 96.76017761230469,
+          "diff": 0
+        },
+        "fc": {
+          "ours": 2.968749962747097,
+          "torch": 2.968749962747097,
+          "diff": 0
+        }
+      }
+    },
+    {
+      "sparsity": 90.0,
+      "ours_sparsity": 90.00000179141611,
+      "torch_sparsity": 90.00000179141611,
+      "acc_ours": 10.0,
+      "acc_torch": 10.0,
+      "time_ours_s": 0.03577123200011556,
+      "time_torch_s": 0.03713362999997116,
+      "max_abs_weight_diff": 0.0,
+      "identical": true,
+      "n_diff": 0,
+      "diff_pct": 0.0,
+      "diff_at_threshold_ties": 0,
+      "threshold": 0.013164342381060123,
+      "pruned_set_iou": 1.0,
+      "per_layer": {
+        "conv1": {
+          "ours": 9.780092537403107,
+          "torch": 9.780092537403107,
+          "diff": 0
+        },
+        "layer1.0.conv1": {
+          "ours": 49.73415732383728,
+          "torch": 49.73415732383728,
+          "diff": 0
+        },
+        "layer1.0.conv2": {
+          "ours": 42.78700053691864,
+          "torch": 42.78700053691864,
+          "diff": 0
+        },
+        "layer1.1.conv1": {
+          "ours": 43.63878071308136,
+          "torch": 43.63878071308136,
+          "diff": 0
+        },
+        "layer1.1.conv2": {
+          "ours": 43.43532919883728,
+          "torch": 43.43532919883728,
+          "diff": 0
+        },
+        "layer2.0.conv1": {
+          "ours": 46.17784321308136,
+          "torch": 46.17784321308136,
+          "diff": 0
+        },
+        "layer2.0.conv2": {
+          "ours": 50.9263813495636,
+          "torch": 50.9263813495636,
+          "diff": 0
+        },
+        "layer2.0.shortcut.0": {
+          "ours": 24.18212890625,
+          "torch": 24.18212890625,
+          "diff": 0
+        },
+        "layer2.1.conv1": {
+          "ours": 53.72450351715088,
+          "torch": 53.72450351715088,
+          "diff": 0
+        },
+        "layer2.1.conv2": {
+          "ours": 58.43641757965088,
+          "torch": 58.43641757965088,
+          "diff": 0
+        },
+        "layer3.0.conv1": {
+          "ours": 59.24580693244934,
+          "torch": 59.24580693244934,
+          "diff": 0
+        },
+        "layer3.0.conv2": {
+          "ours": 65.70587158203125,
+          "torch": 65.70587158203125,
+          "diff": 0
+        },
+        "layer3.0.shortcut.0": {
+          "ours": 36.9354248046875,
+          "torch": 36.9354248046875,
+          "diff": 0
+        },
+        "layer3.1.conv1": {
+          "ours": 67.85685420036316,
+          "torch": 67.85685420036316,
+          "diff": 0
+        },
+        "layer3.1.conv2": {
+          "ours": 80.56742548942566,
+          "torch": 80.56742548942566,
+          "diff": 0
+        },
+        "layer4.0.conv1": {
+          "ours": 92.97409057617188,
+          "torch": 92.97409057617188,
+          "diff": 0
+        },
+        "layer4.0.conv2": {
+          "ours": 99.46407675743103,
+          "torch": 99.46407675743103,
+          "diff": 0
+        },
+        "layer4.0.shortcut.0": {
+          "ours": 75.70877075195312,
+          "torch": 75.70877075195312,
+          "diff": 0
+        },
+        "layer4.1.conv1": {
+          "ours": 99.73899126052856,
+          "torch": 99.73899126052856,
+          "diff": 0
+        },
+        "layer4.1.conv2": {
+          "ours": 99.99037981033325,
+          "torch": 99.99037981033325,
+          "diff": 0
+        },
+        "fc": {
+          "ours": 6.972656399011612,
+          "torch": 6.972656399011612,
+          "diff": 0
+        }
+      }
+    }
+  ],
+  "iterative_semantics": [
+    {
+      "round": 1,
+      "ours_additive": 9.999998208583893,
+      "ours_geometric": 9.999998208583893,
+      "torch_repeat_amount": 9.999998208583893,
+      "torch_rescaled_amount": 9.999998208583893,
+      "geo_vs_torch_identical": true,
+      "add_vs_torchfix_ndiff": 0
+    },
+    {
+      "round": 2,
+      "ours_additive": 19.999996417167786,
+      "ours_geometric": 19.000001074849663,
+      "torch_repeat_amount": 19.000001074849663,
+      "torch_rescaled_amount": 19.999996417167786,
+      "geo_vs_torch_identical": true,
+      "add_vs_torchfix_ndiff": 0
+    },
+    {
+      "round": 3,
+      "ours_additive": 30.000003582832214,
+      "ours_geometric": 27.09999648882443,
+      "torch_repeat_amount": 27.09999648882443,
+      "torch_rescaled_amount": 29.99999462575168,
+      "geo_vs_torch_identical": true,
+      "add_vs_torchfix_ndiff": 1
+    },
+    {
+      "round": 4,
+      "ours_additive": 40.00000179141611,
+      "ours_geometric": 34.39000310989836,
+      "torch_repeat_amount": 34.38999415281783,
+      "torch_rescaled_amount": 39.99999283433557,
+      "geo_vs_torch_identical": false,
+      "add_vs_torchfix_ndiff": 1
+    },
+    {
+      "round": 5,
+      "ours_additive": 50.0,
+      "ours_geometric": 40.95100190320047,
+      "torch_repeat_amount": 40.95099294611994,
+      "torch_rescaled_amount": 49.99999104291946,
+      "geo_vs_torch_identical": false,
+      "add_vs_torchfix_ndiff": 1
+    }
+  ],
+  "finetune": {
+    "ours": [
+      {
+        "round": 1,
+        "sparsity": 9.999998208583893,
+        "acc": 94.02
+      },
+      {
+        "round": 2,
+        "sparsity": 19.999996417167786,
+        "acc": 94.18
+      },
+      {
+        "round": 3,
+        "sparsity": 30.000003582832214,
+        "acc": 94.2
+      },
+      {
+        "round": 4,
+        "sparsity": 40.00000179141611,
+        "acc": 94.13
+      },
+      {
+        "round": 5,
+        "sparsity": 50.0,
+        "acc": 94.25
+      }
+    ],
+    "torch": [
+      {
+        "round": 1,
+        "sparsity": 9.999998208583893,
+        "acc": 94.02
+      },
+      {
+        "round": 2,
+        "sparsity": 19.999996417167786,
+        "acc": 94.18
+      },
+      {
+        "round": 3,
+        "sparsity": 29.99999462575168,
+        "acc": 94.2
+      },
+      {
+        "round": 4,
+        "sparsity": 39.99999283433557,
+        "acc": 94.17
+      },
+      {
+        "round": 5,
+        "sparsity": 49.99999104291946,
+        "acc": 94.42
+      }
+    ]
+  }
+}

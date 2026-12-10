@@ -1,0 +1,6 @@
+1. Quantization:
+S = (x_max - x_min) / (q_max - q_min)
+Z = round(q_min - x_min / S)
+q = round(x / S + Z)
+x = (q - Z) * S
+

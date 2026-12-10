@@ -1,0 +1,78 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "rows": [
+    {
+      "context": 256,
+      "use_cache": true,
+      "new_tokens": 64,
+      "time_s": 1.623256275895983,
+      "ms_per_token": 25.363379310874734,
+      "peak_mem_gb": 3.1212544,
+      "text_head": "batch-size\", type=int, default=1)\n    args"
+    },
+    {
+      "context": 256,
+      "use_cache": false,
+      "new_tokens": 64,
+      "time_s": 1.652173114940524,
+      "ms_per_token": 25.81520492094569,
+      "peak_mem_gb": 3.120348672,
+      "text_head": "batch-size\", type=int, default=1)\n    args"
+    },
+    {
+      "context": 1024,
+      "use_cache": true,
+      "new_tokens": 64,
+      "time_s": 1.77893280191347,
+      "ms_per_token": 27.79582502989797,
+      "peak_mem_gb": 3.195459584,
+      "text_head": " fig.savefig(os.path.join(args.out_dir, \"kv_scaling"
+    },
+    {
+      "context": 1024,
+      "use_cache": false,
+      "new_tokens": 64,
+      "time_s": 4.002060949802399,
+      "ms_per_token": 62.53220234066248,
+      "peak_mem_gb": 3.170478592,
+      "text_head": " fig.savefig(os.path.join(args.out_dir, \"kv_scaling"
+    },
+    {
+      "context": 2048,
+      "use_cache": true,
+      "new_tokens": 64,
+      "time_s": 1.7693513790145516,
+      "ms_per_token": 27.64611529710237,
+      "peak_mem_gb": 3.29509888,
+      "text_head": " ax.set_ylabel(\"ms / token sinh ra\")\n    ax"
+    },
+    {
+      "context": 2048,
+      "use_cache": false,
+      "new_tokens": 64,
+      "time_s": 7.241412431001663,
+      "ms_per_token": 113.14706923440099,
+      "peak_mem_gb": 3.238676992,
+      "text_head": " ax.set_ylabel(\"ms / token sinh ra\")\n    ax"
+    },
+    {
+      "context": 3072,
+      "use_cache": true,
+      "new_tokens": 64,
+      "time_s": 1.7639856641180813,
+      "ms_per_token": 27.56227600184502,
+      "peak_mem_gb": 3.40417536,
+      "text_head": " == uc]\n        ax.plot([r[\"context\"] for"
+    },
+    {
+      "context": 3072,
+      "use_cache": false,
+      "new_tokens": 64,
+      "time_s": 10.418737423606217,
+      "ms_per_token": 162.79277224384714,
+      "peak_mem_gb": 3.308207104,
+      "text_head": " == uc]\n        ax.plot([r[\"context\"] for"
+    }
+  ]
+}

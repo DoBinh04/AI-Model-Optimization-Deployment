@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Dataset (torchvision tự tải lại)
+data/
+*.tar.gz
+*.tmp
+
+# Checkpoint model (lớn; tái tạo bằng script train)
+*.pt
+*.pth
+
+# Output gốc tải từ Kaggle (đã copy results/ vào từng assignment)
+gpu_jobs/kaggle_output/

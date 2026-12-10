@@ -1,0 +1,58 @@
+$ docker compose up -d --build
+$ docker compose ps
+SERVICE   IMAGE                 STATUS                    PORTS
+api1      fastapi-demo:latest   Up 11 seconds (healthy)   8000/tcp
+api2      fastapi-demo:latest   Up 10 seconds (healthy)   8000/tcp
+api3      fastapi-demo:latest   Up 11 seconds (healthy)   8000/tcp
+nginx     nginx:1.27-alpine     Up 10 seconds             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+$ docker inspect --format {{.Image}} <container>   # 3 container api dùng chung 1 image
+api1: sha256:c3ccde3bca74
+api2: sha256:c3ccde3bca74
+api3: sha256:c3ccde3bca74
+
+$ curl localhost:8080/nginx-health
+nginx ok
+
+$ python scripts/test_lb.py --n 30
+Thứ tự phục vụ: api1 api2 api3 api1 api2 api3 api1 api2 api3 api1 api2 api3 ...
+| Instance | Requests | % |
+|---|---|---|
+| api1 | 10 | 33.3 |
+| api2 | 10 | 33.3 |
+| api3 | 10 | 33.3 |
+Latency: trung bình 7.3 ms, max 55.4 ms
+
+$ curl -si localhost:8080/whoami   (3 lần)
+x-instance: api1 X-Upstream: 172.18.0.3:8000
+x-instance: api2 X-Upstream: 172.18.0.4:8000
+x-instance: api3 X-Upstream: 172.18.0.2:8000
+
+$ docker compose logs nginx
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.3:8000 (0.001 s)
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.4:8000 (0.002 s)
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.2:8000 (0.001 s)
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.3:8000 (0.001 s)
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.4:8000 (0.002 s)
+nginx-1  | 172.18.0.1 "GET /whoami HTTP/1.1" 200 -> 172.18.0.2:8000 (0.001 s)
+
+=== Failover: docker compose stop api2 ===
+ Container lesson_3_docker_nginx-api2-1 Stopped 
+$ python scripts/test_lb.py --n 30
+Thứ tự phục vụ: api1 api3 api3 api1 api3 api1 api3 api1 api3 api1 api3 api1 ...
+| Instance | Requests | % |
+|---|---|---|
+| api1 | 15 | 50.0 |
+| api3 | 15 | 50.0 |
+Latency: trung bình 110.3 ms, max 1007.6 ms
+
+=== docker compose start api2 ===
+ Container lesson_3_docker_nginx-api2-1 Started 
+$ python scripts/test_lb.py --n 30
+Thứ tự phục vụ: api3 api1 api2 api3 api1 api2 api3 api1 api2 api3 api1 api2 ...
+| Instance | Requests | % |
+|---|---|---|
+| api1 | 10 | 33.3 |
+| api2 | 10 | 33.3 |
+| api3 | 10 | 33.3 |
+Latency: trung bình 10.4 ms, max 51.2 ms
